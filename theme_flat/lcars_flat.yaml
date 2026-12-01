@@ -1987,7 +1987,7 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        min-width: 40px;
+        min-width: 50px;
         --right-shift: calc( var(--flex-left) * var(--left-border) );
         --left-shift: calc( var(--flex-right) * var(--right-border) );
         margin-right: calc( 0px - 5px * var(--right-shift) );
@@ -2003,6 +2003,16 @@
       ha-card.type-todo-list ha-sortable > ha-list ha-list-item-option > ha-checkbox::part(base),
       ha-card.type-todo-list ha-sortable > ha-list-selectable ha-list-item-option > ha-checkbox::part(base) {
         align-self: center;
+        gap: 0;
+      }
+
+      :host(.type-todo-list) > ha-card ha-sortable > ha-list ha-list-item-option > ha-checkbox::part(label),
+      :host(.type-todo-list) > ha-card ha-sortable > ha-list-selectable ha-list-item-option > ha-checkbox::part(label),
+      ha-card.type-todo-list > ha-card ha-sortable > ha-list ha-list-item-option > ha-checkbox::part(label),
+      ha-card.type-todo-list > ha-card ha-sortable > ha-list-selectable ha-list-item-option > ha-checkbox::part(label),
+      ha-card.type-todo-list ha-sortable > ha-list ha-list-item-option > ha-checkbox::part(label),
+      ha-card.type-todo-list ha-sortable > ha-list-selectable ha-list-item-option > ha-checkbox::part(label) {
+        display: none;
       }
 
       :host(.type-todo-list) > ha-card ha-sortable > ha-listha-check-list-item.completed,
