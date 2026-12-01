@@ -1490,7 +1490,7 @@
                 display: flex;
                 align-items: center;
                 justify-content: center;
-                min-width: 40px;
+                min-width: 50px;
 
                 --right-shift: calc( var(--flex-left) * var(--left-border) );
                 --left-shift: calc( var(--flex-right) * var(--right-border) );
@@ -1499,8 +1499,13 @@
                 margin-left: calc( 0px - 5px * var(--left-shift) );
                 padding-right: calc( 5px * var(--left-shift) );
 
+                /* centre the box itself: drop the gap and the empty label beside it */
                 &::part(base) {
                   align-self: center;
+                  gap: 0;
+                }
+                &::part(label) {
+                  display: none;
                 }
               }
             }
