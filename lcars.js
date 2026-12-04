@@ -1,35 +1,3 @@
-class SidebarCustomStyle {
-  refs = {
-    ha: null,
-    main: null,
-    drawer: null
-  }
-
-  constructor() {
-    try {
-      this.refs.ha = document.querySelector("home-assistant")
-      this.refs.main = this.refs.ha?.shadowRoot.querySelector("home-assistant-main")?.shadowRoot
-      this.refs.drawer = this.refs.main?.querySelector("ha-drawer")?.shadowRoot
-      this.run()
-    } catch (ex) { }
-  }
-
-  run = () => {
-    setTimeout(() => {
-      try {
-        this.refs.drawer.querySelector("aside").style.borderRightStyle = "unset"
-      } catch(error) { }
-    }, 1)
-  }
-}
-
-Promise.resolve(customElements.whenDefined('ha-panel-lovelace')).then(() => {
-  if (document.querySelector('home-assistant').hass.themes['theme'].includes("LCARS")) {
-    console.info(`%c  LCARS - REMOVING SIDEBAR BORDER  `, "color: #ff9800; font-weight: bold; background-color: black")
-    window.customStyle = new SidebarCustomStyle()
-  }
-})
-
 class SidebarSound {
   refsMenu = {
     ha: null,

@@ -447,6 +447,11 @@
       }
       {% endif %}
     }
+
+    /* HA's 1px divider sits inside .sidebar-shell's border-box, leaving the sidebar 1px short of the header. */
+    .sidebar-shell {
+      border-inline-end: 0 !important;
+    }
   card-mod-card-yaml: &card-mod-card |
     .: |
       /* ----------------------------------------------- */
@@ -2696,9 +2701,6 @@
       }
 
       :host([expanded]) {
-        /* as of 2026.06, the 100% width isn't filling the slot */
-        width: var(--ha-sidebar-width);
-
         ha-list-item-button:not(.selected) {
           ha-icon,
           ha-user-badge,
