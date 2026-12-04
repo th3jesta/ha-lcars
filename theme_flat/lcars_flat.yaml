@@ -1902,8 +1902,11 @@
       }
 
       :host(.type-todo-list) > ha-card ha-sortable > ha-list .header,
+      :host(.type-todo-list) > ha-card ha-sortable > ha-list-selectable .header,
       ha-card.type-todo-list > ha-card ha-sortable > ha-list .header,
-      ha-card.type-todo-list ha-sortable > ha-list .header {
+      ha-card.type-todo-list > ha-card ha-sortable > ha-list-selectable .header,
+      ha-card.type-todo-list ha-sortable > ha-list .header,
+      ha-card.type-todo-list ha-sortable > ha-list-selectable .header {
         background-color: var(--lcars-card-top-color);
         color: var(--lcars-card-top-text);
         --primary-text-color: var(--lcars-card-top-text);
@@ -1918,14 +1921,26 @@
       }
 
       :host(.type-todo-list) > ha-card ha-sortable > ha-list .header h2,
+      :host(.type-todo-list) > ha-card ha-sortable > ha-list-selectable .header h2,
       ha-card.type-todo-list > ha-card ha-sortable > ha-list .header h2,
-      ha-card.type-todo-list ha-sortable > ha-list .header h2 {
+      ha-card.type-todo-list > ha-card ha-sortable > ha-list-selectable .header h2,
+      ha-card.type-todo-list ha-sortable > ha-list .header h2,
+      ha-card.type-todo-list ha-sortable > ha-list-selectable .header h2 {
         padding-bottom: 0.15em;
       }
 
-      :host(.type-todo-list) > ha-card ha-sortable > ha-list ha-check-list-item,
-      ha-card.type-todo-list > ha-card ha-sortable > ha-list ha-check-list-item,
-      ha-card.type-todo-list ha-sortable > ha-list ha-check-list-item {
+      :host(.type-todo-list) > ha-card ha-sortable > ha-listha-check-list-item,
+      :host(.type-todo-list) > ha-card ha-sortable > ha-listha-list-item-option,
+      :host(.type-todo-list) > ha-card ha-sortable > ha-list-selectableha-check-list-item,
+      :host(.type-todo-list) > ha-card ha-sortable > ha-list-selectableha-list-item-option,
+      ha-card.type-todo-list > ha-card ha-sortable > ha-listha-check-list-item,
+      ha-card.type-todo-list > ha-card ha-sortable > ha-listha-list-item-option,
+      ha-card.type-todo-list > ha-card ha-sortable > ha-list-selectableha-check-list-item,
+      ha-card.type-todo-list > ha-card ha-sortable > ha-list-selectableha-list-item-option,
+      ha-card.type-todo-list ha-sortable > ha-listha-check-list-item,
+      ha-card.type-todo-list ha-sortable > ha-listha-list-item-option,
+      ha-card.type-todo-list ha-sortable > ha-list-selectableha-check-list-item,
+      ha-card.type-todo-list ha-sortable > ha-list-selectableha-list-item-option {
         --check-border-right: 5px;
         --check-border-left: 0px;
         --flex-left: 1;
@@ -1944,22 +1959,99 @@
         height: 60px;
       }
 
-      :host(.type-todo-list) > ha-card ha-sortable > ha-list ha-check-list-item.completed,
-      ha-card.type-todo-list > ha-card ha-sortable > ha-list ha-check-list-item.completed,
-      ha-card.type-todo-list ha-sortable > ha-list ha-check-list-item.completed {
+      :host(.type-todo-list) > ha-card ha-sortable > ha-list ha-list-item-option,
+      :host(.type-todo-list) > ha-card ha-sortable > ha-list-selectable ha-list-item-option,
+      ha-card.type-todo-list > ha-card ha-sortable > ha-list ha-list-item-option,
+      ha-card.type-todo-list > ha-card ha-sortable > ha-list-selectable ha-list-item-option,
+      ha-card.type-todo-list ha-sortable > ha-list ha-list-item-option,
+      ha-card.type-todo-list ha-sortable > ha-list-selectable ha-list-item-option {
+        --ha-row-item-gap: 0px;
+        --ha-row-item-padding-block: 0px;
+        --ha-row-item-padding-inline: 0px;
+        --ha-row-item-min-height: 60px;
+        --ha-list-item-selected-background: transparent;
+        --ha-checkbox-border-color: var(--completed-color);
+        --ha-checkbox-checked-background-color: transparent;
+        --ha-checkbox-checked-icon-color: var(--completed-text-color);
+      }
+
+      :host(.type-todo-list) > ha-card ha-sortable > ha-list ha-list-item-option > ha-checkbox,
+      :host(.type-todo-list) > ha-card ha-sortable > ha-list-selectable ha-list-item-option > ha-checkbox,
+      ha-card.type-todo-list > ha-card ha-sortable > ha-list ha-list-item-option > ha-checkbox,
+      ha-card.type-todo-list > ha-card ha-sortable > ha-list-selectable ha-list-item-option > ha-checkbox,
+      ha-card.type-todo-list ha-sortable > ha-list ha-list-item-option > ha-checkbox,
+      ha-card.type-todo-list ha-sortable > ha-list-selectable ha-list-item-option > ha-checkbox {
+        border-right: var(--check-border-right) solid var(--lcars-background-color);
+        border-left: var(--check-border-left) solid var(--lcars-background-color);
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 50px;
+        --right-shift: calc( var(--flex-left) * var(--left-border) );
+        --left-shift: calc( var(--flex-right) * var(--right-border) );
+        margin-right: calc( 0px - 5px * var(--right-shift) );
+        padding-left: calc( 5px * var(--right-shift) );
+        margin-left: calc( 0px - 5px * var(--left-shift) );
+        padding-right: calc( 5px * var(--left-shift) );
+      }
+
+      :host(.type-todo-list) > ha-card ha-sortable > ha-list ha-list-item-option > ha-checkbox::part(base),
+      :host(.type-todo-list) > ha-card ha-sortable > ha-list-selectable ha-list-item-option > ha-checkbox::part(base),
+      ha-card.type-todo-list > ha-card ha-sortable > ha-list ha-list-item-option > ha-checkbox::part(base),
+      ha-card.type-todo-list > ha-card ha-sortable > ha-list-selectable ha-list-item-option > ha-checkbox::part(base),
+      ha-card.type-todo-list ha-sortable > ha-list ha-list-item-option > ha-checkbox::part(base),
+      ha-card.type-todo-list ha-sortable > ha-list-selectable ha-list-item-option > ha-checkbox::part(base) {
+        align-self: center;
+        gap: 0;
+      }
+
+      :host(.type-todo-list) > ha-card ha-sortable > ha-list ha-list-item-option > ha-checkbox::part(label),
+      :host(.type-todo-list) > ha-card ha-sortable > ha-list-selectable ha-list-item-option > ha-checkbox::part(label),
+      ha-card.type-todo-list > ha-card ha-sortable > ha-list ha-list-item-option > ha-checkbox::part(label),
+      ha-card.type-todo-list > ha-card ha-sortable > ha-list-selectable ha-list-item-option > ha-checkbox::part(label),
+      ha-card.type-todo-list ha-sortable > ha-list ha-list-item-option > ha-checkbox::part(label),
+      ha-card.type-todo-list ha-sortable > ha-list-selectable ha-list-item-option > ha-checkbox::part(label) {
+        display: none;
+      }
+
+      :host(.type-todo-list) > ha-card ha-sortable > ha-listha-check-list-item.completed,
+      :host(.type-todo-list) > ha-card ha-sortable > ha-listha-list-item-option.completed,
+      :host(.type-todo-list) > ha-card ha-sortable > ha-list-selectableha-check-list-item.completed,
+      :host(.type-todo-list) > ha-card ha-sortable > ha-list-selectableha-list-item-option.completed,
+      ha-card.type-todo-list > ha-card ha-sortable > ha-listha-check-list-item.completed,
+      ha-card.type-todo-list > ha-card ha-sortable > ha-listha-list-item-option.completed,
+      ha-card.type-todo-list > ha-card ha-sortable > ha-list-selectableha-check-list-item.completed,
+      ha-card.type-todo-list > ha-card ha-sortable > ha-list-selectableha-list-item-option.completed,
+      ha-card.type-todo-list ha-sortable > ha-listha-check-list-item.completed,
+      ha-card.type-todo-list ha-sortable > ha-listha-list-item-option.completed,
+      ha-card.type-todo-list ha-sortable > ha-list-selectableha-check-list-item.completed,
+      ha-card.type-todo-list ha-sortable > ha-list-selectableha-list-item-option.completed {
         background-color: var(--completed-color);
         color: var(--completed-text-color);
       }
 
-      :host(.type-todo-list) > ha-card ha-sortable > ha-list ha-check-list-item.completed ha-svg-icon,
-      ha-card.type-todo-list > ha-card ha-sortable > ha-list ha-check-list-item.completed ha-svg-icon,
-      ha-card.type-todo-list ha-sortable > ha-list ha-check-list-item.completed ha-svg-icon {
+      :host(.type-todo-list) > ha-card ha-sortable > ha-listha-check-list-item.completed ha-svg-icon,
+      :host(.type-todo-list) > ha-card ha-sortable > ha-listha-list-item-option.completed ha-svg-icon,
+      :host(.type-todo-list) > ha-card ha-sortable > ha-list-selectableha-check-list-item.completed ha-svg-icon,
+      :host(.type-todo-list) > ha-card ha-sortable > ha-list-selectableha-list-item-option.completed ha-svg-icon,
+      ha-card.type-todo-list > ha-card ha-sortable > ha-listha-check-list-item.completed ha-svg-icon,
+      ha-card.type-todo-list > ha-card ha-sortable > ha-listha-list-item-option.completed ha-svg-icon,
+      ha-card.type-todo-list > ha-card ha-sortable > ha-list-selectableha-check-list-item.completed ha-svg-icon,
+      ha-card.type-todo-list > ha-card ha-sortable > ha-list-selectableha-list-item-option.completed ha-svg-icon,
+      ha-card.type-todo-list ha-sortable > ha-listha-check-list-item.completed ha-svg-icon,
+      ha-card.type-todo-list ha-sortable > ha-listha-list-item-option.completed ha-svg-icon,
+      ha-card.type-todo-list ha-sortable > ha-list-selectableha-check-list-item.completed ha-svg-icon,
+      ha-card.type-todo-list ha-sortable > ha-list-selectableha-list-item-option.completed ha-svg-icon {
         background-color: var(--completed-text-color);
       }
 
       :host(.type-todo-list) > ha-card ha-sortable > ha-list ha-check-list-item .mdc-checkbox,
+      :host(.type-todo-list) > ha-card ha-sortable > ha-list-selectable ha-check-list-item .mdc-checkbox,
       ha-card.type-todo-list > ha-card ha-sortable > ha-list ha-check-list-item .mdc-checkbox,
-      ha-card.type-todo-list ha-sortable > ha-list ha-check-list-item .mdc-checkbox {
+      ha-card.type-todo-list > ha-card ha-sortable > ha-list-selectable ha-check-list-item .mdc-checkbox,
+      ha-card.type-todo-list ha-sortable > ha-list ha-check-list-item .mdc-checkbox,
+      ha-card.type-todo-list ha-sortable > ha-list-selectable ha-check-list-item .mdc-checkbox {
         opacity: 1;
         position: absolute;
       }
@@ -1967,19 +2059,37 @@
       :host(.type-todo-list) > ha-card ha-sortable > ha-list .mdc-checkbox .mdc-checkbox__native-control:enabled:checked ~ .mdc-checkbox__background,
       :host(.type-todo-list) > ha-card ha-sortable > ha-list .mdc-checkbox .mdc-checkbox__native-control:enabled:indeterminate ~ .mdc-checkbox__background,
       :host(.type-todo-list) > ha-card ha-sortable > ha-list .mdc-checkbox .mdc-checkbox__native-control[data-indeterminate="true"]:enabled ~ .mdc-checkbox__background,
+      :host(.type-todo-list) > ha-card ha-sortable > ha-list-selectable .mdc-checkbox .mdc-checkbox__native-control:enabled:checked ~ .mdc-checkbox__background,
+      :host(.type-todo-list) > ha-card ha-sortable > ha-list-selectable .mdc-checkbox .mdc-checkbox__native-control:enabled:indeterminate ~ .mdc-checkbox__background,
+      :host(.type-todo-list) > ha-card ha-sortable > ha-list-selectable .mdc-checkbox .mdc-checkbox__native-control[data-indeterminate="true"]:enabled ~ .mdc-checkbox__background,
       ha-card.type-todo-list > ha-card ha-sortable > ha-list .mdc-checkbox .mdc-checkbox__native-control:enabled:checked ~ .mdc-checkbox__background,
       ha-card.type-todo-list > ha-card ha-sortable > ha-list .mdc-checkbox .mdc-checkbox__native-control:enabled:indeterminate ~ .mdc-checkbox__background,
       ha-card.type-todo-list > ha-card ha-sortable > ha-list .mdc-checkbox .mdc-checkbox__native-control[data-indeterminate="true"]:enabled ~ .mdc-checkbox__background,
+      ha-card.type-todo-list > ha-card ha-sortable > ha-list-selectable .mdc-checkbox .mdc-checkbox__native-control:enabled:checked ~ .mdc-checkbox__background,
+      ha-card.type-todo-list > ha-card ha-sortable > ha-list-selectable .mdc-checkbox .mdc-checkbox__native-control:enabled:indeterminate ~ .mdc-checkbox__background,
+      ha-card.type-todo-list > ha-card ha-sortable > ha-list-selectable .mdc-checkbox .mdc-checkbox__native-control[data-indeterminate="true"]:enabled ~ .mdc-checkbox__background,
       ha-card.type-todo-list ha-sortable > ha-list .mdc-checkbox .mdc-checkbox__native-control:enabled:checked ~ .mdc-checkbox__background,
       ha-card.type-todo-list ha-sortable > ha-list .mdc-checkbox .mdc-checkbox__native-control:enabled:indeterminate ~ .mdc-checkbox__background,
-      ha-card.type-todo-list ha-sortable > ha-list .mdc-checkbox .mdc-checkbox__native-control[data-indeterminate="true"]:enabled ~ .mdc-checkbox__background {
+      ha-card.type-todo-list ha-sortable > ha-list .mdc-checkbox .mdc-checkbox__native-control[data-indeterminate="true"]:enabled ~ .mdc-checkbox__background,
+      ha-card.type-todo-list ha-sortable > ha-list-selectable .mdc-checkbox .mdc-checkbox__native-control:enabled:checked ~ .mdc-checkbox__background,
+      ha-card.type-todo-list ha-sortable > ha-list-selectable .mdc-checkbox .mdc-checkbox__native-control:enabled:indeterminate ~ .mdc-checkbox__background,
+      ha-card.type-todo-list ha-sortable > ha-list-selectable .mdc-checkbox .mdc-checkbox__native-control[data-indeterminate="true"]:enabled ~ .mdc-checkbox__background {
         border-color: var(--lcars-background-color);
         background-color: var(--lcars-background-color);
       }
 
-      :host(.type-todo-list) > ha-card ha-sortable > ha-list ha-check-list-item .summary,
-      ha-card.type-todo-list > ha-card ha-sortable > ha-list ha-check-list-item .summary,
-      ha-card.type-todo-list ha-sortable > ha-list ha-check-list-item .summary {
+      :host(.type-todo-list) > ha-card ha-sortable > ha-listha-check-list-item .summary,
+      :host(.type-todo-list) > ha-card ha-sortable > ha-listha-list-item-option .summary,
+      :host(.type-todo-list) > ha-card ha-sortable > ha-list-selectableha-check-list-item .summary,
+      :host(.type-todo-list) > ha-card ha-sortable > ha-list-selectableha-list-item-option .summary,
+      ha-card.type-todo-list > ha-card ha-sortable > ha-listha-check-list-item .summary,
+      ha-card.type-todo-list > ha-card ha-sortable > ha-listha-list-item-option .summary,
+      ha-card.type-todo-list > ha-card ha-sortable > ha-list-selectableha-check-list-item .summary,
+      ha-card.type-todo-list > ha-card ha-sortable > ha-list-selectableha-list-item-option .summary,
+      ha-card.type-todo-list ha-sortable > ha-listha-check-list-item .summary,
+      ha-card.type-todo-list ha-sortable > ha-listha-list-item-option .summary,
+      ha-card.type-todo-list ha-sortable > ha-list-selectableha-check-list-item .summary,
+      ha-card.type-todo-list ha-sortable > ha-list-selectableha-list-item-option .summary {
         font-size: 1.2rem;
         position: absolute;
         right: max(8px, var(--list-border-right));
@@ -2011,18 +2121,55 @@
       }
 
       :host(.list-lozenge-right) > ha-card > ha-sortable > ha-list > ha-check-list-item,
+      :host(.list-lozenge-right) > ha-card > ha-sortable > ha-list > ha-list-item-option,
+      :host(.list-lozenge-right) > ha-card > ha-sortable > ha-list-selectable > ha-check-list-item,
+      :host(.list-lozenge-right) > ha-card > ha-sortable > ha-list-selectable > ha-list-item-option,
       :host(.list-bullet-right) > ha-card > ha-sortable > ha-list > ha-check-list-item,
+      :host(.list-bullet-right) > ha-card > ha-sortable > ha-list > ha-list-item-option,
+      :host(.list-bullet-right) > ha-card > ha-sortable > ha-list-selectable > ha-check-list-item,
+      :host(.list-bullet-right) > ha-card > ha-sortable > ha-list-selectable > ha-list-item-option,
       :host(.list-capped-right) > ha-card > ha-sortable > ha-list > ha-check-list-item,
+      :host(.list-capped-right) > ha-card > ha-sortable > ha-list > ha-list-item-option,
+      :host(.list-capped-right) > ha-card > ha-sortable > ha-list-selectable > ha-check-list-item,
+      :host(.list-capped-right) > ha-card > ha-sortable > ha-list-selectable > ha-list-item-option,
       :host(.list-barrel-right) > ha-card > ha-sortable > ha-list > ha-check-list-item,
+      :host(.list-barrel-right) > ha-card > ha-sortable > ha-list > ha-list-item-option,
+      :host(.list-barrel-right) > ha-card > ha-sortable > ha-list-selectable > ha-check-list-item,
+      :host(.list-barrel-right) > ha-card > ha-sortable > ha-list-selectable > ha-list-item-option,
       ha-card.list-lozenge-right > ha-card > ha-sortable > ha-list > ha-check-list-item,
+      ha-card.list-lozenge-right > ha-card > ha-sortable > ha-list > ha-list-item-option,
+      ha-card.list-lozenge-right > ha-card > ha-sortable > ha-list-selectable > ha-check-list-item,
+      ha-card.list-lozenge-right > ha-card > ha-sortable > ha-list-selectable > ha-list-item-option,
       ha-card.list-lozenge-right > ha-sortable > ha-list > ha-check-list-item,
+      ha-card.list-lozenge-right > ha-sortable > ha-list > ha-list-item-option,
+      ha-card.list-lozenge-right > ha-sortable > ha-list-selectable > ha-check-list-item,
+      ha-card.list-lozenge-right > ha-sortable > ha-list-selectable > ha-list-item-option,
       ha-card.list-bullet-right > ha-card > ha-sortable > ha-list > ha-check-list-item,
+      ha-card.list-bullet-right > ha-card > ha-sortable > ha-list > ha-list-item-option,
+      ha-card.list-bullet-right > ha-card > ha-sortable > ha-list-selectable > ha-check-list-item,
+      ha-card.list-bullet-right > ha-card > ha-sortable > ha-list-selectable > ha-list-item-option,
       ha-card.list-bullet-right > ha-sortable > ha-list > ha-check-list-item,
+      ha-card.list-bullet-right > ha-sortable > ha-list > ha-list-item-option,
+      ha-card.list-bullet-right > ha-sortable > ha-list-selectable > ha-check-list-item,
+      ha-card.list-bullet-right > ha-sortable > ha-list-selectable > ha-list-item-option,
       ha-card.list-capped-right > ha-card > ha-sortable > ha-list > ha-check-list-item,
+      ha-card.list-capped-right > ha-card > ha-sortable > ha-list > ha-list-item-option,
+      ha-card.list-capped-right > ha-card > ha-sortable > ha-list-selectable > ha-check-list-item,
+      ha-card.list-capped-right > ha-card > ha-sortable > ha-list-selectable > ha-list-item-option,
       ha-card.list-capped-right > ha-sortable > ha-list > ha-check-list-item,
+      ha-card.list-capped-right > ha-sortable > ha-list > ha-list-item-option,
+      ha-card.list-capped-right > ha-sortable > ha-list-selectable > ha-check-list-item,
+      ha-card.list-capped-right > ha-sortable > ha-list-selectable > ha-list-item-option,
       ha-card.list-barrel-right > ha-card > ha-sortable > ha-list > ha-check-list-item,
-      ha-card.list-barrel-right > ha-sortable > ha-list > ha-check-list-item {
+      ha-card.list-barrel-right > ha-card > ha-sortable > ha-list > ha-list-item-option,
+      ha-card.list-barrel-right > ha-card > ha-sortable > ha-list-selectable > ha-check-list-item,
+      ha-card.list-barrel-right > ha-card > ha-sortable > ha-list-selectable > ha-list-item-option,
+      ha-card.list-barrel-right > ha-sortable > ha-list > ha-check-list-item,
+      ha-card.list-barrel-right > ha-sortable > ha-list > ha-list-item-option,
+      ha-card.list-barrel-right > ha-sortable > ha-list-selectable > ha-check-list-item,
+      ha-card.list-barrel-right > ha-sortable > ha-list-selectable > ha-list-item-option {
         flex-direction: row-reverse;
+        --lcars-todo-direction: row-reverse;
         --check-border-left: 5px;
         --check-border-right: 0px;
         --flex-left: 0;
@@ -2030,17 +2177,53 @@
       }
 
       :host(.list-lozenge-right) > ha-card > ha-sortable > ha-list > ha-check-list-item .summary,
+      :host(.list-lozenge-right) > ha-card > ha-sortable > ha-list > ha-list-item-option .summary,
+      :host(.list-lozenge-right) > ha-card > ha-sortable > ha-list-selectable > ha-check-list-item .summary,
+      :host(.list-lozenge-right) > ha-card > ha-sortable > ha-list-selectable > ha-list-item-option .summary,
       :host(.list-bullet-right) > ha-card > ha-sortable > ha-list > ha-check-list-item .summary,
+      :host(.list-bullet-right) > ha-card > ha-sortable > ha-list > ha-list-item-option .summary,
+      :host(.list-bullet-right) > ha-card > ha-sortable > ha-list-selectable > ha-check-list-item .summary,
+      :host(.list-bullet-right) > ha-card > ha-sortable > ha-list-selectable > ha-list-item-option .summary,
       :host(.list-capped-right) > ha-card > ha-sortable > ha-list > ha-check-list-item .summary,
+      :host(.list-capped-right) > ha-card > ha-sortable > ha-list > ha-list-item-option .summary,
+      :host(.list-capped-right) > ha-card > ha-sortable > ha-list-selectable > ha-check-list-item .summary,
+      :host(.list-capped-right) > ha-card > ha-sortable > ha-list-selectable > ha-list-item-option .summary,
       :host(.list-barrel-right) > ha-card > ha-sortable > ha-list > ha-check-list-item .summary,
+      :host(.list-barrel-right) > ha-card > ha-sortable > ha-list > ha-list-item-option .summary,
+      :host(.list-barrel-right) > ha-card > ha-sortable > ha-list-selectable > ha-check-list-item .summary,
+      :host(.list-barrel-right) > ha-card > ha-sortable > ha-list-selectable > ha-list-item-option .summary,
       ha-card.list-lozenge-right > ha-card > ha-sortable > ha-list > ha-check-list-item .summary,
+      ha-card.list-lozenge-right > ha-card > ha-sortable > ha-list > ha-list-item-option .summary,
+      ha-card.list-lozenge-right > ha-card > ha-sortable > ha-list-selectable > ha-check-list-item .summary,
+      ha-card.list-lozenge-right > ha-card > ha-sortable > ha-list-selectable > ha-list-item-option .summary,
       ha-card.list-lozenge-right > ha-sortable > ha-list > ha-check-list-item .summary,
+      ha-card.list-lozenge-right > ha-sortable > ha-list > ha-list-item-option .summary,
+      ha-card.list-lozenge-right > ha-sortable > ha-list-selectable > ha-check-list-item .summary,
+      ha-card.list-lozenge-right > ha-sortable > ha-list-selectable > ha-list-item-option .summary,
       ha-card.list-bullet-right > ha-card > ha-sortable > ha-list > ha-check-list-item .summary,
+      ha-card.list-bullet-right > ha-card > ha-sortable > ha-list > ha-list-item-option .summary,
+      ha-card.list-bullet-right > ha-card > ha-sortable > ha-list-selectable > ha-check-list-item .summary,
+      ha-card.list-bullet-right > ha-card > ha-sortable > ha-list-selectable > ha-list-item-option .summary,
       ha-card.list-bullet-right > ha-sortable > ha-list > ha-check-list-item .summary,
+      ha-card.list-bullet-right > ha-sortable > ha-list > ha-list-item-option .summary,
+      ha-card.list-bullet-right > ha-sortable > ha-list-selectable > ha-check-list-item .summary,
+      ha-card.list-bullet-right > ha-sortable > ha-list-selectable > ha-list-item-option .summary,
       ha-card.list-capped-right > ha-card > ha-sortable > ha-list > ha-check-list-item .summary,
+      ha-card.list-capped-right > ha-card > ha-sortable > ha-list > ha-list-item-option .summary,
+      ha-card.list-capped-right > ha-card > ha-sortable > ha-list-selectable > ha-check-list-item .summary,
+      ha-card.list-capped-right > ha-card > ha-sortable > ha-list-selectable > ha-list-item-option .summary,
       ha-card.list-capped-right > ha-sortable > ha-list > ha-check-list-item .summary,
+      ha-card.list-capped-right > ha-sortable > ha-list > ha-list-item-option .summary,
+      ha-card.list-capped-right > ha-sortable > ha-list-selectable > ha-check-list-item .summary,
+      ha-card.list-capped-right > ha-sortable > ha-list-selectable > ha-list-item-option .summary,
       ha-card.list-barrel-right > ha-card > ha-sortable > ha-list > ha-check-list-item .summary,
-      ha-card.list-barrel-right > ha-sortable > ha-list > ha-check-list-item .summary {
+      ha-card.list-barrel-right > ha-card > ha-sortable > ha-list > ha-list-item-option .summary,
+      ha-card.list-barrel-right > ha-card > ha-sortable > ha-list-selectable > ha-check-list-item .summary,
+      ha-card.list-barrel-right > ha-card > ha-sortable > ha-list-selectable > ha-list-item-option .summary,
+      ha-card.list-barrel-right > ha-sortable > ha-list > ha-check-list-item .summary,
+      ha-card.list-barrel-right > ha-sortable > ha-list > ha-list-item-option .summary,
+      ha-card.list-barrel-right > ha-sortable > ha-list-selectable > ha-check-list-item .summary,
+      ha-card.list-barrel-right > ha-sortable > ha-list-selectable > ha-list-item-option .summary {
         right: unset;
         left: max(8px, var(--list-border-left));
       }
@@ -2091,6 +2274,16 @@
             padding-left: calc( 5px * var(--right-shift) );
             margin-left: calc( 0px - 5px * var(--left-shift) );
             padding-right: calc( 5px * var(--left-shift) );
+          }
+        }
+    "ha-card ha-sortable ha-list-selectable":
+      "ha-list-item-option$": |
+        @container style(--lcars-type: "todo-list") {
+          div.base {
+            flex: 1 1 auto;
+            align-items: stretch;
+            height: 100%;
+            flex-direction: var(--lcars-todo-direction, row);
           }
         }
     # Markdown h1 fix
