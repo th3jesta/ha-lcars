@@ -2628,7 +2628,10 @@
   # ===================================================== #
   card-mod-sidebar-yaml: &card-mod-sidebar |
     ha-list-item-button$: |
-      #item {
+      /* #item: the row up to 2026.11; div.base: from 2026.12, where the row
+         lost its id (div.base outranks the component's own .base rule) */
+      #item,
+      div.base {
         column-gap: 0;
         padding: 0;
         align-items: stretch;
