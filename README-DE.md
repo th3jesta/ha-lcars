@@ -174,7 +174,7 @@ Erstellen Sie sie, indem Sie zu ``Einstellungen`` → ``Geräte & Dienste`` → 
   - Ohne diese Entität: Geräusche bleiben aus
 - **LCARS Texture** — Helfertyp **Toggle** (Entity-ID sollte `input_boolean.lcars_texture` sein)
   - Schaltet ein Körnungsmuster und einen Hintergrundbeleuchtungseffekt ein bzw. aus
-  - Ohne diese Entität: die Textur ist dauerhaft **eingeschaltet** und lässt sich nicht abschalten
+  - Ohne diese Entität: die Textur bleibt aus
 - **LCARS Vertical** — Helfertyp **Number** (Entity-ID sollte `input_number.lcars_vertical` sein)
   - Legt die Breite der vertikalen Rahmen fest
   - Mindestwert: 26, Maximalwert: 60

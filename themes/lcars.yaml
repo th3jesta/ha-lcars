@@ -421,7 +421,10 @@
       /* ----------------------------------------------- */
       /*         Dashbaord Texture and Gradient          */
       /* ----------------------------------------------- */
-      {% if not is_state('input_boolean.lcars_texture', 'off') %}
+      {# Only an explicit 'on' draws the texture, so a missing helper means
+         off -- matching lcars_sound, and matching the --lcars-texture
+         variable below, which already reports false when it is absent. #}
+      {% if is_state('input_boolean.lcars_texture', 'on') %}
       &::before {
         content: "";
         background: radial-gradient(ellipse farthest-corner at center center, var(--lcars-backlight-center) 0%, var(--lcars-backlight-middle) var(--lcars-backlight-middle-location), var(--lcars-backlight-outer) 100%);

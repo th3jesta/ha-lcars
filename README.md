@@ -194,7 +194,7 @@ Create them by going to ``Settings`` → ``Devices & Services`` → ``Helpers`` 
   - If not created: sounds stay off
 - **LCARS Texture** — helper type **Toggle** (entity id should be `input_boolean.lcars_texture`)
   - Toggles a grain pattern and backlight effect
-  - If not created: the texture is always **on** and cannot be turned off
+  - If not created: the texture stays off
 - **LCARS Vertical** — helper type **Number** (entity id should be `input_number.lcars_vertical`)
   - Sets the width of vertical borders
   - Min value: 26, Max value: 60
