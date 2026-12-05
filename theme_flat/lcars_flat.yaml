@@ -447,6 +447,10 @@
       opacity: 1;
       pointer-events: none;
     }
+
+    :host .sidebar-shell {
+      border-inline-end: 0 !important;
+    }
   card-mod-card-yaml: &card-mod-card |
     .: |
       :host {
@@ -3494,10 +3498,6 @@
         box-sizing: border-box;
         min-width: 61px;
         height: 100%;
-      }
-
-      :host([expanded]) {
-        width: var(--ha-sidebar-width);
       }
 
       :host([expanded]) ha-list-item-button:not(.selected) ha-icon,
