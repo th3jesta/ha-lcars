@@ -421,9 +421,13 @@
       /* ----------------------------------------------- */
       /*         Dashbaord Texture and Gradient          */
       /* ----------------------------------------------- */
-      {# Only an explicit 'on' draws the texture, so a missing helper means
+      /* Only an explicit 'on' draws the texture, so a missing helper means
          off -- matching lcars_sound, and matching the --lcars-texture
-         variable below, which already reports false when it is absent. #}
+         variable below, which already reports false when it is absent.
+         Keep this a CSS comment. The flattener treats an opening brace as
+         the start of a nested block, so a Jinja-style brace-hash comment
+         here is read as a selector and its words are emitted into the
+         generated rule. */
       {% if is_state('input_boolean.lcars_texture', 'on') %}
       &::before {
         content: "";
