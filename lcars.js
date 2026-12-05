@@ -106,11 +106,28 @@ class DashSound {
   }
 
   runButton = () => {
-    this.refsButton.resolver.addEventListener('click', e => {
-      if (e.target.matches("HA-PANEL-LOVELACE") && lcarsSoundOn()) {
-        btnBeep.play()
+    const handleButton = e => {
+      if (!lcarsSoundOn()) return
+
+      if (e.type === 'click') {
+        if (!e.target.matches('HA-PANEL-LOVELACE')) return
       }
-    })
+
+      if (e.type === 'touchend') {
+        const path = e.composedPath()
+
+        if (!path.some(el => el?.tagName === 'HA-PANEL-LOVELACE')) return
+      }
+
+      console.log('LCARS button sound:', e.type)
+      btnBeep.currentTime = 0
+      btnBeep.play().catch(err => {
+        console.warn('LCARS button sound failed:', err)
+      })
+    }
+
+    this.refsButton.resolver.addEventListener('click', handleButton)
+    this.refsButton.resolver.addEventListener('touchend', handleButton)
   }
 }
 

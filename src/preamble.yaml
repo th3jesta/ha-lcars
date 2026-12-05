@@ -1340,7 +1340,9 @@
             padding: 5px max(15px, var(--list-border-right)) 5px max(15px, var(--list-border-left));
             height: 50px;
           }
-          ha-sortable > ha-list {
+          /* ha-list / ha-check-list-item up to 2026.11; ha-list-selectable /
+             ha-list-item-option from 2026.12 */
+          ha-sortable > :is(ha-list, ha-list-selectable) {
             .header {
               background-color: var(--lcars-card-top-color);
               color: var(--lcars-card-top-text);
@@ -1359,7 +1361,7 @@
               }
             }
 
-            ha-check-list-item {
+            :is(ha-check-list-item, ha-list-item-option) {
               --check-border-right: 5px;
               --check-border-left: 0px;
               --flex-left: 1;
@@ -1378,11 +1380,49 @@
               padding-top: 0px var(--list-border-right) 0px var(--list-border-left);
               height: 60px;
             }
-            ha-check-list-item.completed {
+            /* 2026.12: the row lays out in the item's shadow (see
+               ha-list-item-option$ below); the checkbox is slotted here */
+            ha-list-item-option {
+              --ha-row-item-gap: 0px;
+              --ha-row-item-padding-block: 0px;
+              --ha-row-item-padding-inline: 0px;
+              --ha-row-item-min-height: 60px;
+              --ha-list-item-selected-background: transparent;
+              --ha-checkbox-border-color: var(--completed-color);
+              --ha-checkbox-checked-background-color: transparent;
+              --ha-checkbox-checked-icon-color: var(--completed-text-color);
+
+              > ha-checkbox {
+                border-right: var(--check-border-right) solid var(--lcars-background-color);
+                border-left: var(--check-border-left) solid var(--lcars-background-color);
+                height: 100%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                min-width: 50px;
+
+                --right-shift: calc( var(--flex-left) * var(--left-border) );
+                --left-shift: calc( var(--flex-right) * var(--right-border) );
+                margin-right: calc( 0px - 5px * var(--right-shift) );
+                padding-left: calc( 5px * var(--right-shift) );
+                margin-left: calc( 0px - 5px * var(--left-shift) );
+                padding-right: calc( 5px * var(--left-shift) );
+
+                /* centre the box itself: drop the gap and the empty label beside it */
+                &::part(base) {
+                  align-self: center;
+                  gap: 0;
+                }
+                &::part(label) {
+                  display: none;
+                }
+              }
+            }
+            :is(ha-check-list-item, ha-list-item-option).completed {
               background-color: var(--completed-color);
               color: var(--completed-text-color);
             }
-            ha-check-list-item.completed ha-svg-icon {
+            :is(ha-check-list-item, ha-list-item-option).completed ha-svg-icon {
               background-color: var(--completed-text-color);
             }
             ha-check-list-item .mdc-checkbox {
@@ -1398,7 +1438,7 @@
               border-color: var(--lcars-background-color);
               background-color: var(--lcars-background-color);
             }
-            ha-check-list-item .summary {
+            :is(ha-check-list-item, ha-list-item-option) .summary {
               font-size: 1.2rem;
               position: absolute;
               right: max(8px, var(--list-border-right));
@@ -1438,8 +1478,9 @@
       ha-card:is(.list-capped-right),
       ha-card:is(.list-barrel-right) {
         & > ha-card, &:is(ha-card) {
-          > ha-sortable > ha-list > ha-check-list-item {
+          > ha-sortable > :is(ha-list, ha-list-selectable) > :is(ha-check-list-item, ha-list-item-option) {
             flex-direction: row-reverse;
+            --lcars-todo-direction: row-reverse;
             --check-border-left: 5px;
             --check-border-right: 0px;
             --flex-left: 0;
@@ -1501,6 +1542,17 @@
               margin-left: calc( 0px - 5px * var(--left-shift) );
               padding-right: calc( 5px * var(--left-shift) );
             }
+          }
+        }
+    "ha-card ha-sortable ha-list-selectable":
+      "ha-list-item-option$": |
+        @container style(--lcars-type: "todo-list") {
+          /* div.base outranks the component's own .base rule */
+          div.base {
+            flex: 1 1 auto;
+            align-items: stretch;
+            height: 100%;
+            flex-direction: var(--lcars-todo-direction, row);
           }
         }
     # Markdown h1 fix
@@ -2433,7 +2485,10 @@
   # ===================================================== #
   card-mod-sidebar-yaml: &card-mod-sidebar |
     ha-list-item-button$: |
-      #item {
+      /* #item: the row up to 2026.11; div.base: from 2026.12, where the row
+         lost its id (div.base outranks the component's own .base rule) */
+      #item,
+      div.base {
         column-gap: 0;
         padding: 0;
         align-items: stretch;
