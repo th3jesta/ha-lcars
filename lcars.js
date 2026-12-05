@@ -1,3 +1,18 @@
+// The LCARS Sound helper is optional: a user who skips it should get silence,
+// not an error. `hass.states[id]` is undefined when the helper does not exist,
+// and reading `.state` off it throws -- in a click listener, which runs outside
+// the constructor's try/catch, so the throw is uncaught and repeats on every
+// click. Optional-chain the whole path, including the index: `states?.[id]`,
+// not `states[id]`, because `hass.states` is itself undefined before the first
+// state update.
+//
+// A missing helper reads as OFF, which is what the theme's own YAML does:
+// `--lcars-sound: {{ true if is_state('input_boolean.lcars_sound', 'on')
+// else false }}`.
+const lcarsSoundOn = () =>
+  document.querySelector('home-assistant')?.hass
+    ?.states?.['input_boolean.lcars_sound']?.state === 'on'
+
 class SidebarSound {
   refsMenu = {
     ha: null,
@@ -19,7 +34,7 @@ class SidebarSound {
 
   runMenu = () => {
     this.refsMenu.sidebar.addEventListener('click', e => {
-      if (document.querySelector('home-assistant').hass.states['input_boolean.lcars_sound'].state == 'on') {
+      if (lcarsSoundOn()) {
         if (e.target.matches("ha-icon-button")) {
           menuExpand.play()
         } else if (e.target.matches("PAPER-ICON-ITEM") ||
@@ -59,11 +74,28 @@ class DashSound {
   }
 
   runButton = () => {
-    this.refsButton.resolver.addEventListener('click', e => {
-      if (e.target.matches("HA-PANEL-LOVELACE") && document.querySelector('home-assistant').hass.states['input_boolean.lcars_sound'].state == 'on' ) {
-        btnBeep.play()
+    const handleButton = e => {
+      if (!lcarsSoundOn()) return
+
+      if (e.type === 'click') {
+        if (!e.target.matches('HA-PANEL-LOVELACE')) return
       }
-    })
+
+      if (e.type === 'touchend') {
+        const path = e.composedPath()
+
+        if (!path.some(el => el?.tagName === 'HA-PANEL-LOVELACE')) return
+      }
+
+      console.log('LCARS button sound:', e.type)
+      btnBeep.currentTime = 0
+      btnBeep.play().catch(err => {
+        console.warn('LCARS button sound failed:', err)
+      })
+    }
+
+    this.refsButton.resolver.addEventListener('click', handleButton)
+    this.refsButton.resolver.addEventListener('touchend', handleButton)
   }
 }
 

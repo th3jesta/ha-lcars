@@ -163,7 +163,7 @@ B. If you don't trust someone's random JavaScript hosted on a CDN (I get it), yo
 > [!WARNING]
 > **IF YOU USE CLOUDFLARE IN FRONT OF YOUR SITE:**  
 > Purge your site cache in CloudFlare (Purge Cache under Quick Actions) anytime you update the local file or if you are using the JSDelivr link and a new version of HA-LCARS is released. This needs to happen whether you are using the JSDelivr link or putting it in your www folder. Unless you tell it not to, CloudFlare caches anything in your site that it can.
-#### III. Set up the clock
+#### IV. Set up the clock
 In order for the clock to work, you need to set up the [Time & Date integration](https://www.home-assistant.io/integrations/time_date/).
 
 A. From the Integations menu
@@ -184,26 +184,37 @@ sensor:
 > [!IMPORTANT]  
 > You may wish to remove the new Time & Date entities from Home Assistant's Recorder integration so they don't fill you database with updates every second. Examples on how to do that: https://www.home-assistant.io/integrations/recorder/#common-filtering-examples
 
-#### IV. Create the helper entities
-This theme has toggle controls for sound and textures, number controls for border sizes and menu font size, and an optional template sensor for adding custom text to the header. Create these helper entities by going to ``Settings`` → ``Devices & Services`` → ``Helpers`` and create two of type **Toggle**, two of type **Number**, and one of type **Template** named as below:
-- LCARS Sound (entity id should be `input_boolean.lcars_sound`)
-  - Toggles button and tap sounds 
-- LCARS Texture (entity id should be `input_boolean.lcars_texture`)
-  - Toggles a grain pattern and backlight effect 
-- LCARS Vertical (entity id should be `input_number.lcars_vertical`)
+#### V. Create the helper entities
+This theme has toggle controls for sound and textures, number controls for border sizes and menu font size, and a template sensor for adding custom text to the header. **All six are optional** — the theme falls back to the defaults noted below for any helper you skip. Create the ones whose settings you want to be able to change from the UI.
+
+Create them by going to ``Settings`` → ``Devices & Services`` → ``Helpers`` → ``+ Create helper``. The entity IDs must match exactly as shown below, or the theme will not find them. When creating a helper, the entity ID is created from the name. A toggle helper named `LCARS Sound` automatically becomes entity `input_boolean.lcars_sound`.
+
+- **LCARS Sound** — helper type **Toggle** (entity id should be `input_boolean.lcars_sound`)
+  - Toggles button and tap sounds
+  - If not created: sounds stay off
+- **LCARS Texture** — helper type **Toggle** (entity id should be `input_boolean.lcars_texture`)
+  - Toggles a grain pattern and backlight effect
+  - If not created: the texture stays off
+- **LCARS Vertical** — helper type **Number** (entity id should be `input_number.lcars_vertical`)
   - Sets the width of vertical borders
-  - Min value: 26
-  - Max value: 60
-- LCARS Horizontal (entity id should be `input_number.lcars_horizontal`)
+  - Min value: 26, Max value: 60
+  - If not created: 35px
+- **LCARS Horizontal** — helper type **Number** (entity id should be `input_number.lcars_horizontal`)
   - Sets the width of horizontal borders
-  - Min value: 6
-  - Max value: 60
-- Optional: LCARS Menu Font (entity id should be `input_number.lcars_menu_font`)
-  - Sets the font size (in px) of the sidebar menu
-- Optional: LCARS Header (entity id should be `sensor.lcars_header`)
-  - Add text to the clock area of the header
-  - Example Template: `{{ "LCARS " + states('sensor.time') }}`
-<img height="276" alt="entities for LCARS sound, texture, and borders" src="https://github.com/user-attachments/assets/bc9956d6-85bb-424f-9890-dcbc4bed19d7" />
+  - Min value: 6, Max value: 60
+  - If not created: 10px
+- **LCARS Menu Font** — helper type **Number** (entity id should be `input_number.lcars_menu_font`)
+  - Sets the font size (in px) of the sidebar menu.
+  - The theme sets no limits here, but the helper form requires a range; min 10 and max 40 covers the useful sizes
+  - Do not leave this at 0 or your menu font will be illegible. Start with 20-24.
+  - If not created: 24px
+- **LCARS Header** — helper type **Template**, then choose to template a **Sensor** (entity id should be `sensor.lcars_header`)
+  - Adds text to the clock area of the header
+  - Fill in the name and the template state; leave the remaining fields (unit of measurement, device class, state class) blank
+  - Example template state: `{{ "LCARS " + states('sensor.time') }}`
+  - If not created: the header shows `sensor.time`, or the text `LCARS` if that is unavailable
+
+<p align="center"><img height="300" alt="helper entities" src="https://github.com/user-attachments/assets/d6bcf6ec-610b-48db-8fde-4d7b5fa925ed" /></p>
 
 These entities can be controlled directly from viewing the entity, or you can even add buttons to your dashboard to control them, just like any other entity. 
 
