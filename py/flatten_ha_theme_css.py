@@ -862,7 +862,23 @@ def insert_legacy_sidebar_menu_icon_centering(text: str) -> str:
         return text.replace(anchor, anchor + fix, 1)
 
 
-def postprocess_lcars_compat(text: str) -> str:
+# Standalone {% ... %} control lines are stripped before the CSS is parsed
+# (they are not CSS and the parser cannot hold them), then re-inserted here.
+# Re-inserting a *hardcoded* condition means the flattened theme silently
+# stops matching the theme it was generated from: lcars.yaml gated the
+# texture on is_state(..., 'on') while this file re-inserted
+# not is_state(..., 'off'), which inverts what a missing helper does.
+# Take the condition from the source instead of restating it.
+_TEXTURE_IF_RE = re.compile(r"\{%\s*if[^%]*lcars_texture[^%]*%\}")
+_TEXTURE_IF_FALLBACK = "{% if not is_state('input_boolean.lcars_texture', 'off') %}"
+
+
+def texture_condition(source: str) -> str:
+    match = _TEXTURE_IF_RE.search(source or "")
+    return match.group(0) if match else _TEXTURE_IF_FALLBACK
+
+
+def postprocess_lcars_compat(text: str, source: str = "") -> str:
     """Repair cases where flattening creates CSS that is syntactically invalid or loses HA Jinja guards.
 
     This is deliberately conservative: it removes selectors that can never match
@@ -910,7 +926,8 @@ def postprocess_lcars_compat(text: str) -> str:
 
     drawer_anchor = '  card-mod-drawer: |\n'
     drawer_index = text.find(drawer_anchor)
-    if drawer_index >= 0 and "{% if not is_state('input_boolean.lcars_texture', 'off') %}" not in text[drawer_index:drawer_index + 400]:
+    texture_if = texture_condition(source)
+    if drawer_index >= 0 and texture_if not in text[drawer_index:drawer_index + 400]:
         before_start = text.find('    :host::before {', drawer_index)
         if before_start >= 0:
             before_end = find_block_end(text, before_start)
@@ -920,7 +937,7 @@ def postprocess_lcars_compat(text: str) -> str:
                 if after_end >= 0:
                     segment = text[before_start:after_end]
                     wrapped = (
-                        "    {% if not is_state('input_boolean.lcars_texture', 'off') %}\n"
+                        "    " + texture_if + "\n"
                         + segment
                         + "\n    {% endif %}"
                     )
@@ -976,7 +993,7 @@ def main() -> int:
         parser.error("Use either --in-place or --output, not both.")
 
     source = args.input.read_text(encoding="utf-8")
-    transformed = postprocess_lcars_compat(process_text(source))
+    transformed = postprocess_lcars_compat(process_text(source), source)
 
     if args.in_place:
         args.input.write_text(transformed, encoding="utf-8")
