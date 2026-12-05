@@ -977,6 +977,13 @@
               padding-left: calc(var(--lcars-vertical-border) + 18px);
               justify-content: right;
             }
+            > ha-state-icon {
+              border-top-right-radius: 0px;
+              border-bottom-right-radius: 0px;
+              border-top-left-radius: 0px;
+              border-bottom-left-radius: 0px;
+              box-sizing: content-box;
+            }
           }
         }
       }

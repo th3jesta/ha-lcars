@@ -1260,6 +1260,60 @@
         justify-content: right;
       }
 
+      :host(.button-lozenge-left) > ha-card#container > ha-state-icon,
+      :host(.button-lozenge-left) > #aspect-ratio > ha-card#container > ha-state-icon,
+      :host(.button-lozenge-right) > ha-card#container > ha-state-icon,
+      :host(.button-lozenge-right) > #aspect-ratio > ha-card#container > ha-state-icon,
+      :host(.button-bullet-left) > ha-card#container > ha-state-icon,
+      :host(.button-bullet-left) > #aspect-ratio > ha-card#container > ha-state-icon,
+      :host(.button-bullet-right) > ha-card#container > ha-state-icon,
+      :host(.button-bullet-right) > #aspect-ratio > ha-card#container > ha-state-icon,
+      :host(.button-capped-left) > ha-card#container > ha-state-icon,
+      :host(.button-capped-left) > #aspect-ratio > ha-card#container > ha-state-icon,
+      :host(.button-capped-right) > ha-card#container > ha-state-icon,
+      :host(.button-capped-right) > #aspect-ratio > ha-card#container > ha-state-icon,
+      :host(.button-barrel-left) > ha-card#container > ha-state-icon,
+      :host(.button-barrel-left) > #aspect-ratio > ha-card#container > ha-state-icon,
+      :host(.button-barrel-right) > ha-card#container > ha-state-icon,
+      :host(.button-barrel-right) > #aspect-ratio > ha-card#container > ha-state-icon,
+      :host(.button-bar-left) > ha-card#container > ha-state-icon,
+      :host(.button-bar-left) > #aspect-ratio > ha-card#container > ha-state-icon,
+      :host(.button-bar-right) > ha-card#container > ha-state-icon,
+      :host(.button-bar-right) > #aspect-ratio > ha-card#container > ha-state-icon,
+      ha-card.button-lozenge-right > ha-card#container > ha-state-icon,
+      ha-card.button-lozenge-right > #aspect-ratio > ha-card#container > ha-state-icon,
+      ha-card.button-lozenge-right#container > ha-state-icon,
+      ha-card.button-bullet-left > ha-card#container > ha-state-icon,
+      ha-card.button-bullet-left > #aspect-ratio > ha-card#container > ha-state-icon,
+      ha-card.button-bullet-left#container > ha-state-icon,
+      ha-card.button-bullet-right > ha-card#container > ha-state-icon,
+      ha-card.button-bullet-right > #aspect-ratio > ha-card#container > ha-state-icon,
+      ha-card.button-bullet-right#container > ha-state-icon,
+      ha-card.button-capped-left > ha-card#container > ha-state-icon,
+      ha-card.button-capped-left > #aspect-ratio > ha-card#container > ha-state-icon,
+      ha-card.button-capped-left#container > ha-state-icon,
+      ha-card.button-capped-right > ha-card#container > ha-state-icon,
+      ha-card.button-capped-right > #aspect-ratio > ha-card#container > ha-state-icon,
+      ha-card.button-capped-right#container > ha-state-icon,
+      ha-card.button-barrel-left > ha-card#container > ha-state-icon,
+      ha-card.button-barrel-left > #aspect-ratio > ha-card#container > ha-state-icon,
+      ha-card.button-barrel-left#container > ha-state-icon,
+      ha-card.button-barrel-right > ha-card#container > ha-state-icon,
+      ha-card.button-barrel-right > #aspect-ratio > ha-card#container > ha-state-icon,
+      ha-card.button-barrel-right#container > ha-state-icon,
+      ha-card.button-bar-left > ha-card#container > ha-state-icon,
+      ha-card.button-bar-left > #aspect-ratio > ha-card#container > ha-state-icon,
+      ha-card.button-bar-left#container > ha-state-icon,
+      ha-card.button-bar-right > ha-card#container > ha-state-icon,
+      ha-card.button-bar-right > #aspect-ratio > ha-card#container > ha-state-icon,
+      ha-card.button-bar-right#container > ha-state-icon {
+        border-top-right-radius: 0px;
+        border-bottom-right-radius: 0px;
+        border-top-left-radius: 0px;
+        border-bottom-left-radius: 0px;
+        box-sizing: content-box;
+      }
+
       :host(.button-lozenge-right) > ha-card#container,
       :host(.button-lozenge-right) > ha-card,
       :host(.button-lozenge-right) > #aspect-ratio > ha-card,
