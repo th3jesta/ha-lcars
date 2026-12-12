@@ -84,6 +84,12 @@ export async function openPath(page, path, settle = 2500) {
     await page.goto(path);
     await page.waitForFunction(() => !!document.querySelector('home-assistant')?.hass?.themes?.theme, null, { timeout: 60_000 });
     await page.waitForLoadState('networkidle').catch(() => {});
+    // Home Assistant's state and panel translations arrive after the first paint; until
+    // then a card shows "on" for "On" and the sidebar "Overview" for "Home"
+    await page.waitForFunction(() => {
+        const hass = document.querySelector('home-assistant')?.hass;
+        return !!hass?.localize?.('component.input_boolean.entity_component._.state.on');
+    }, null, { timeout: 30_000 }).catch(() => {});
     await page.evaluate(() => document.fonts.ready);
     await page.waitForTimeout(settle);
 }

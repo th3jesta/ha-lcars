@@ -309,14 +309,23 @@ def fmt(value: object) -> str:
     return s
 
 
+# The one theme that carries the UIX (card-mod) style blocks. Every other variant
+# names it in `card-mod-theme`, which is where UIX looks the blocks up, instead of
+# merging its own copy: the blocks are identical for every variant (about 84 KB
+# each), and Home Assistant sends every theme to every browser and writes the
+# active theme's keys onto the page as CSS variables.
+UIX_CARRIER_THEME = "LCARS Default"
+
+
 def render_theme(name: str, variables: dict, modes: dict | None = None) -> str:
     lines: list[str] = [
         f"{name}:",
-        f"  card-mod-theme: {name}",
+        f"  card-mod-theme: {UIX_CARRIER_THEME}",
         "  <<: *lcars-variables",
         "  <<: *base",
-        "  <<: *card-mod-css",
     ]
+    if name == UIX_CARRIER_THEME:
+        lines.append("  <<: *card-mod-css")
 
     for section_label, var_names in SECTIONS.items():
         section_lines = [
@@ -560,6 +569,9 @@ def main() -> None:
             continue
         validate(name, variables, errors)
         themes.append((name, variables, modes))
+
+    if UIX_CARRIER_THEME not in [name for name, _, __ in themes]:
+        errors.append(f"the theme that carries the UIX style blocks, {UIX_CARRIER_THEME!r}, is not in {THEMES_DIR}")
 
     if errors:
         for e in errors:
