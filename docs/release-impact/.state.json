@@ -1,5 +1,5 @@
 {
-  "last_run": "2026-12-11T10:48:27.250335+00:00",
+  "last_run": "2026-12-12T10:54:12.686718+00:00",
   "_note": "Seeded with the latest ha-frontend stable release at worker setup time. The release-impact GitHub Action updates this file on every run. The .md files in this directory are working documents that developers delete after resolving issues \u2014 this file persists across those deletions.",
   "last_analyzed_pin": "20261125.5",
   "state_migrated_from_last_processed_tag": true,
