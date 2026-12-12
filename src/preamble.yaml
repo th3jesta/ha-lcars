@@ -245,8 +245,14 @@
   lcards-yellow-lightest: "#f5f5dc"
 
   # Shapes
-  lcars-vertical-border: 35px
-  lcars-horizontal-border: 10px
+  # The border widths follow the LCARS Vertical / Horizontal helpers on a dashboard:
+  # the root block (card-mod-root-yaml, #view) reads the helpers once and publishes
+  # them as --lcars-live-*. Written this way, a card or view with its own theme
+  # (Home Assistant writes these keys inline on it) resolves to the helper's value
+  # again by itself, so no card needs a template of its own. Elsewhere (settings,
+  # dialogs) there is no live value and the fixed width applies.
+  lcars-vertical-border: var(--lcars-live-vertical-border, 35px)
+  lcars-horizontal-border: var(--lcars-live-horizontal-border, 10px)
   lcars-outer-radius: 34px
   lcars-inner-radius: 20px
   # Calculated
@@ -465,12 +471,10 @@
       /*                Common Card Styles               */
       /* ----------------------------------------------- */
       :host {
-        /* Re-resolve these here for cards with theme overrides */
-        --lcars-horizontal-border: {{ states('input_number.lcars_horizontal') if has_value('input_number.lcars_horizontal') else 10 }}px !important;
-        --lcars-vertical-border: {{ states('input_number.lcars_vertical') if has_value('input_number.lcars_vertical') else 35 }}px !important;
-        --lcars-middle-vertical-border: {{ states('input_number.lcars_vertical') if has_value('input_number.lcars_vertical') else 35 }}px !important;
-        --lcars-sound: {{ true if is_state('input_boolean.lcars_sound', 'on') else false }};
-        --lcars-texture: {{ true if is_state('input_boolean.lcars_texture', 'on') else false }};
+        /* No templates in this block: it goes into every card, and UIX opens a
+           server template subscription per card for a block that has one. The
+           helper-driven widths come from the root block (see lcars-vertical-border
+           in the base variables). */
 
         /* Default card has quaternary background. */
         font-family: var(--font-family) !important;
@@ -1588,7 +1592,7 @@
       :host {
         --lcars-height: 60px;
         /* Uses `lcars-readout-width` if the user specifies it in card_mod. Otherwise a global value is set, otherwise, vertical border, or a default value). */
-        --lcars-global-readout-width: {{ states('sensor.lcars_readout_width') if has_value('sensor.lcars_readout_width') else 'unset' }};
+        /* --lcars-global-readout-width comes from the root block (one template there, not one per row) */
         --lcars-inner-readout-width: var(--lcars-readout-width, var(--lcars-global-readout-width, var(--lcars-vertical-border, 150px)));
       }
       /* Can't theme inside hui-generic-entity-row's dom from here */
@@ -1944,6 +1948,12 @@
         --lcars-horizontal-border: {{ states('input_number.lcars_horizontal') if has_value('input_number.lcars_horizontal') else 10 }}px !important;
         --lcars-vertical-border: {{ states('input_number.lcars_vertical') if has_value('input_number.lcars_vertical') else 35 }}px !important;
         --lcars-middle-vertical-border: {{ states('input_number.lcars_vertical') if has_value('input_number.lcars_vertical') else 35 }}px !important;
+        /* The same values under live names, for the base variables to resolve to
+           where a theme is applied inline (a card or view with its own theme). */
+        --lcars-live-horizontal-border: {{ states('input_number.lcars_horizontal') if has_value('input_number.lcars_horizontal') else 10 }}px;
+        --lcars-live-vertical-border: {{ states('input_number.lcars_vertical') if has_value('input_number.lcars_vertical') else 35 }}px;
+        /* Entity rows: the readout width helper, read here once for every row. */
+        --lcars-global-readout-width: {{ states('sensor.lcars_readout_width') if has_value('sensor.lcars_readout_width') else 'unset' }};
         --menu-font-size: {{ states('input_number.lcars_menu_font') if has_value('input_number.lcars_menu_font') else 24 }}px !important;
         --lcars-sound: {{ true if is_state('input_boolean.lcars_sound', 'on') else false }};
         --lcars-texture: {{ true if is_state('input_boolean.lcars_texture', 'on') else false }};
