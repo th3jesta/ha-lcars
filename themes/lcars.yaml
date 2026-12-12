@@ -2896,10 +2896,9 @@
 # Edit src/themes/<name>.yaml and run generate_themes.py.
 
 LCARS 25C:
-  card-mod-theme: LCARS 25C
+  card-mod-theme: LCARS Default
   <<: *lcars-variables
   <<: *base
-  <<: *card-mod-css
   # UI Colors
   lcars-ui-primary: var(--lcars-primary-gray)
   lcars-ui-primary-text: var(--lcars-text-dark)
@@ -2990,10 +2989,9 @@ LCARS 25C:
       lcars-card-bottom-text: var(--lcars-text-gray)
 
 LCARS 25C (Blue Alert):
-  card-mod-theme: LCARS 25C (Blue Alert)
+  card-mod-theme: LCARS Default
   <<: *lcars-variables
   <<: *base
-  <<: *card-mod-css
   # UI Colors
   lcars-ui-primary: var(--lcars-alert-color)
   lcars-ui-primary-text: var(--lcars-text-light)
@@ -3088,10 +3086,9 @@ LCARS 25C (Blue Alert):
       lcars-card-bottom-text: var(--lcars-text-dark)
 
 LCARS 25C (Red Alert):
-  card-mod-theme: LCARS 25C (Red Alert)
+  card-mod-theme: LCARS Default
   <<: *lcars-variables
   <<: *base
-  <<: *card-mod-css
   # UI Colors
   lcars-ui-primary: var(--lcars-alert-color)
   lcars-ui-primary-text: var(--lcars-text-light)
@@ -3186,10 +3183,9 @@ LCARS 25C (Red Alert):
       lcars-card-bottom-text: var(--lcars-text-dark)
 
 LCARS 25C (Yellow Alert):
-  card-mod-theme: LCARS 25C (Yellow Alert)
+  card-mod-theme: LCARS Default
   <<: *lcars-variables
   <<: *base
-  <<: *card-mod-css
   # UI Colors
   lcars-ui-primary: var(--lcars-alert-color)
   lcars-ui-primary-text: var(--lcars-text-dark)
@@ -3278,10 +3274,9 @@ LCARS 25C (Yellow Alert):
       lcars-settings-card-text: var(--lcars-text-dark)
 
 LCARS Breen:
-  card-mod-theme: LCARS Breen
+  card-mod-theme: LCARS Default
   <<: *lcars-variables
   <<: *base
-  <<: *card-mod-css
   # UI Colors
   lcars-ui-primary: var(--lcars-green-primary)
   lcars-ui-primary-text: var(--lcars-text-dark)
@@ -3369,10 +3364,9 @@ LCARS Breen:
       lcars-settings-card-text: var(--lcars-text-dark)
 
 LCARS Cardassia:
-  card-mod-theme: LCARS Cardassia
+  card-mod-theme: LCARS Default
   <<: *lcars-variables
   <<: *base
-  <<: *card-mod-css
   # UI Colors
   lcars-ui-primary: var(--lcars-green-primary)
   lcars-ui-primary-text: var(--lcars-text-dark)
@@ -3463,10 +3457,9 @@ LCARS Cardassia:
       lcars-card-button-text: var(--lcars-text-gray)
 
 LCARS Classic:
-  card-mod-theme: LCARS Classic
+  card-mod-theme: LCARS Default
   <<: *lcars-variables
   <<: *base
-  <<: *card-mod-css
   # UI Colors
   lcars-ui-primary: var(--lcars-khaki)
   lcars-ui-primary-text: var(--lcars-text-dark)
@@ -3648,10 +3641,9 @@ LCARS Default:
       lcars-card-bottom-text: var(--lcars-text-dark)
 
 LCARS Kronos:
-  card-mod-theme: LCARS Kronos
+  card-mod-theme: LCARS Default
   <<: *lcars-variables
   <<: *base
-  <<: *card-mod-css
   # UI Colors
   lcars-ui-primary: var(--lcars-mars)
   lcars-ui-primary-text: var(--lcars-text-dark)
@@ -3739,10 +3731,9 @@ LCARS Kronos:
       lcars-settings-card-text: var(--lcars-text-dark)
 
 LCARS Picard [LCARdS Blue Accent]:
-  card-mod-theme: LCARS Picard [LCARdS Blue Accent]
+  card-mod-theme: LCARS Default
   <<: *lcars-variables
   <<: *base
-  <<: *card-mod-css
   # UI Colors
   lcars-ui-primary: var(--lcards-gray-medium-light)
   lcars-ui-primary-text: var(--lcars-text-dark)
@@ -3901,10 +3892,9 @@ LCARS Picard [LCARdS Blue Accent]:
       lcars-card-bottom-text: var(--lcars-text-gray)
 
 LCARS Picard [LCARdS Red Accent]:
-  card-mod-theme: LCARS Picard [LCARdS Red Accent]
+  card-mod-theme: LCARS Default
   <<: *lcars-variables
   <<: *base
-  <<: *card-mod-css
   # UI Colors
   lcars-ui-primary: var(--lcards-gray-medium-light)
   lcars-ui-primary-text: var(--lcars-text-dark)
@@ -4063,10 +4053,9 @@ LCARS Picard [LCARdS Red Accent]:
       lcars-card-bottom-text: var(--lcars-text-gray)
 
 LCARS Lower Decks I:
-  card-mod-theme: LCARS Lower Decks I
+  card-mod-theme: LCARS Default
   <<: *lcars-variables
   <<: *base
-  <<: *card-mod-css
   # UI Colors
   lcars-ui-primary: var(--lcars-gold)
   lcars-ui-primary-text: var(--lcars-text-dark)
@@ -4155,10 +4144,9 @@ LCARS Lower Decks I:
       lcars-ui-quaternary-text: var(--lcars-text-dark)
 
 LCARS Lower Decks II:
-  card-mod-theme: LCARS Lower Decks II
+  card-mod-theme: LCARS Default
   <<: *lcars-variables
   <<: *base
-  <<: *card-mod-css
   # UI Colors
   lcars-ui-primary: var(--lcars-gold)
   lcars-ui-primary-text: var(--lcars-text-dark)
@@ -4247,10 +4235,9 @@ LCARS Lower Decks II:
       lcars-ui-quaternary-text: var(--lcars-text-dark)
 
 LCARS Modern:
-  card-mod-theme: LCARS Modern
+  card-mod-theme: LCARS Default
   <<: *lcars-variables
   <<: *base
-  <<: *card-mod-css
   # UI Colors
   lcars-ui-primary: var(--lcars-violet-creme)
   lcars-ui-primary-text: var(--lcars-text-dark)
@@ -4340,10 +4327,9 @@ LCARS Modern:
       lcars-card-button-text: var(--lcars-text-dark)
 
 LCARS Navigation:
-  card-mod-theme: LCARS Navigation
+  card-mod-theme: LCARS Default
   <<: *lcars-variables
   <<: *base
-  <<: *card-mod-css
   # UI Colors
   lcars-ui-primary: var(--lcars-olive)
   lcars-ui-primary-text: var(--lcars-text-dark)
@@ -4431,10 +4417,9 @@ LCARS Navigation:
       lcars-settings-card-text: var(--lcars-text-dark)
 
 LCARS Nemesis Blue:
-  card-mod-theme: LCARS Nemesis Blue
+  card-mod-theme: LCARS Default
   <<: *lcars-variables
   <<: *base
-  <<: *card-mod-css
   # UI Colors
   lcars-ui-primary: var(--lcars-evening)
   lcars-ui-primary-text: var(--lcars-text-light)
@@ -4523,10 +4508,9 @@ LCARS Nemesis Blue:
       lcars-ui-primary-text: var(--lcars-text-dark)
 
 LCARS Picard I:
-  card-mod-theme: LCARS Picard I
+  card-mod-theme: LCARS Default
   <<: *lcars-variables
   <<: *base
-  <<: *card-mod-css
   # UI Colors
   lcars-ui-primary: var(--lcars-hellgrau)
   lcars-ui-primary-text: var(--lcars-text-dark)
@@ -4618,10 +4602,9 @@ LCARS Picard I:
       lcars-card-bottom-text: var(--lcars-text-gray)
 
 LCARS Picard II:
-  card-mod-theme: LCARS Picard II
+  card-mod-theme: LCARS Default
   <<: *lcars-variables
   <<: *base
-  <<: *card-mod-css
   # UI Colors
   lcars-ui-primary: var(--lcars-turquoise)
   lcars-ui-primary-text: var(--lcars-text-dark)
@@ -4711,10 +4694,9 @@ LCARS Picard II:
       lcars-card-bottom-text: var(--lcars-text-gray)
 
 LCARS Red Alert:
-  card-mod-theme: LCARS Red Alert
+  card-mod-theme: LCARS Default
   <<: *lcars-variables
   <<: *base
-  <<: *card-mod-css
   # UI Colors
   lcars-ui-primary: var(--lcars-cardinal)
   lcars-ui-primary-text: var(--lcars-text-light)
@@ -4805,10 +4787,9 @@ LCARS Red Alert:
       lcars-card-top-text: var(--lcars-text-dark)
 
 LCARS Romulus:
-  card-mod-theme: LCARS Romulus
+  card-mod-theme: LCARS Default
   <<: *lcars-variables
   <<: *base
-  <<: *card-mod-css
   # UI Colors
   lcars-ui-primary: var(--lcars-green)
   lcars-ui-primary-text: var(--lcars-text-dark)
@@ -4897,10 +4878,9 @@ LCARS Romulus:
       lcars-card-top-text: var(--lcars-text-dark)
 
 LCARS TNG:
-  card-mod-theme: LCARS TNG
+  card-mod-theme: LCARS Default
   <<: *lcars-variables
   <<: *base
-  <<: *card-mod-css
   # UI Colors
   lcars-ui-primary: var(--lcars-wheat-light)
   lcars-ui-primary-text: var(--lcars-text-dark)
@@ -4988,10 +4968,9 @@ LCARS TNG:
       lcars-settings-card-text: var(--lcars-text-dark)
 
 LCARS TNGbuttons:
-  card-mod-theme: LCARS TNGbuttons
+  card-mod-theme: LCARS Default
   <<: *lcars-variables
   <<: *base
-  <<: *card-mod-css
   # UI Colors
   lcars-ui-primary: var(--lcars-peach-cream)
   lcars-ui-primary-text: var(--lcars-text-dark)
@@ -5079,10 +5058,9 @@ LCARS TNGbuttons:
       lcars-settings-card-text: var(--lcars-text-dark)
 
 LCARS Transporter:
-  card-mod-theme: LCARS Transporter
+  card-mod-theme: LCARS Default
   <<: *lcars-variables
   <<: *base
-  <<: *card-mod-css
   # UI Colors
   lcars-ui-primary: var(--lcars-navy-gray)
   lcars-ui-primary-text: var(--lcars-text-light)
@@ -5174,10 +5152,9 @@ LCARS Transporter:
       lcars-card-bottom-text: var(--lcars-text-gray)
 
 LCARS Zeldaar:
-  card-mod-theme: LCARS Zeldaar
+  card-mod-theme: LCARS Default
   <<: *lcars-variables
   <<: *base
-  <<: *card-mod-css
   # UI Colors
   lcars-ui-primary: var(--lcars-violet-creme)
   lcars-ui-primary-text: var(--lcars-text-dark)
