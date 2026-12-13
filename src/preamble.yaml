@@ -1809,8 +1809,14 @@
         > div.tab {
           border-right: 4px solid var(--lcars-background-color);
           text-align: center;
-          display: block;
+          /* The part is exactly the tab's height and centres its label, at any text size. */
+          display: flex !important;
+          align-items: center;
+          justify-content: center;
+          box-sizing: border-box;
+          height: 100%;
           min-height: 40px;
+          padding-block: 0 !important;
         }
       }
       :host([aria-selected="true"]),
