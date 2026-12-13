@@ -108,6 +108,12 @@ for (const spec of variants) {
         await sleep(600);
         await navigate(cp, '/profile/general');
         if (await stableShot(cp, { path: `${dir}/chrome-profile.png`, animations: 'disabled' }) < 0) unsettled.push(`${dir}/chrome-profile.png`);
+        // the settings pages the theme styles (their content changes by itself: ungated in compare.mjs)
+        for (const [name, path] of [['settings', '/config/dashboard'], ['settings-system', '/config/system'], ['settings-helpers', '/config/helpers']]) {
+            await navigate(cp, path, 3000);
+            if (await stableShot(cp, { path: `${dir}/chrome-${name}.png`, animations: 'disabled' }) < 0) unsettled.push(`${dir}/chrome-${name}.png`);
+            index.push(`${dir}/chrome-${name}.png`);
+        }
         index.push(`${dir}/chrome-header-sidebar.png`, `${dir}/chrome-more-info.png`, `${dir}/chrome-profile.png`);
         await chrome.close();
     }

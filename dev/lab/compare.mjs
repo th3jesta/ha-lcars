@@ -22,7 +22,7 @@ if (!tagA || !tagB) { console.error('usage: compare.mjs <tagA> <tagB>'); process
 const tolerance = Number(opt('tolerance', 0));
 const speckle = Number(opt('speckle', 8));
 /** Views whose content changes by itself, or races in the released theme (reference.mjs). */
-const UNGATED = /view-(live|uix-theme)\.png$/;
+const UNGATED = /(view-(live|uix-theme)|chrome-settings[a-z-]*)\.png$/;
 /** Regions left out of a picture: [x, y, width, height]. */
 const IGNORE = [
     { file: /chrome-more-info\.png$/, rect: [700, 170, 220, 44] },   // "5 minutes ago"

@@ -214,6 +214,20 @@ _FONT_SCALE_LINES: list[str] = [
     % (_FONT_SCALE_HELPER, _FONT_SCALE_HELPER),
     *[f"--ha-font-size-{name}: calc({px}px * var(--ha-font-size-scale));" for name, px in _HA_FONT_SIZES.items()],
 ]
+# The text of the settings pages' list items (the wide pills of the settings home
+# and System pages, repairs and updates). Home Assistant gives a list item's
+# headline its medium size (14px) and the line under it its small size (12px),
+# chosen for a regular-width font; the theme's condensed font is about a fifth
+# narrower at the same size and reads small in a wide pill. A `/* LCARS_LIST_TEXT */`
+# marker inside an `ha-list-item-button` rule moves both one step up Home
+# Assistant's own scale (large and medium: 16px and 14px), through the item's
+# parts, so they are Home Assistant's variables as they are and follow its scale.
+_LIST_TEXT_MARKER = "/* LCARS_LIST_TEXT */"
+_LIST_TEXT_LINES: list[str] = [
+    "&::part(headline) { font-size: var(--ha-font-size-l); }",
+    "&::part(supporting-text) { font-size: var(--ha-font-size-m); }",
+]
+
 # Much text has no size of its own: it inherits the page's, which is 14px on the
 # root (Home Assistant's medium size at a scale of 1) and is already computed by
 # the time it is inherited. Restating it from the scaled medium size, where the
@@ -282,6 +296,9 @@ def expand_force_recompute_markers(text: str) -> str:
         elif line.strip() == _FONT_SCALE_MARKER:
             indent = line[: len(line) - len(line.lstrip())]
             out_lines.extend(indent + declaration for declaration in [*_FONT_SCALE_LINES, _FONT_BASE_LINE])
+        elif line.strip() == _LIST_TEXT_MARKER:
+            indent = line[: len(line) - len(line.lstrip())]
+            out_lines.extend(indent + declaration for declaration in _LIST_TEXT_LINES)
         elif line.strip() == _FONT_SIZES_MARKER:
             indent = line[: len(line) - len(line.lstrip())]
             out_lines.extend(indent + declaration for declaration in [*_FONT_SCALE_LINES[1:], _FONT_BASE_LINE])
