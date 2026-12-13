@@ -787,6 +787,9 @@ Custom themes can be created down at the bottom of `lcars.yaml`. Or, search for 
 
 ## Tips and tricks
 
+> [!NOTE]  
+> If you have anything to add here, create a PR with your tip and I will review it to add to this list.
+
 #### Text size of a single card
 The **LCARS Font Scale** helper sets the text size for everything. To give one card its own size, add the `text-scale` class and set the scale in the card's style. On a stack, every card inside follows.
 ```yaml
@@ -799,8 +802,6 @@ uix:
     :host { --ha-font-size-scale: 1.3; }
 ```
 The class can be combined with the others: `class: header-left text-scale`.
-> [!NOTE]  
-> If you have anything to add here, create a PR with your tip and I will review it to add to this list.
 
 #### Stacks and stacks and stacks
 Make use of Vertical Stack cards. Whether in this theme or any other theme, they are invaluable for keeping dashboards organized. In LCARS, a Vertical Stack card should contain a Markdown card first with the title of the group and the `header` class applied, then any number of `middle` class cards and `button` class single buttons or in horizontal stacks or grids, and then finally a `footer` class applied to the last card in the vertical stack. You can see this formation in all of the screenshots at the top of this page. Here's an example Vertical Stack card and all of its contents:
