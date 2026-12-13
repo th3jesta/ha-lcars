@@ -214,6 +214,11 @@ _FONT_SCALE_LINES: list[str] = [
     % (_FONT_SCALE_HELPER, _FONT_SCALE_HELPER),
     *[f"--ha-font-size-{name}: calc({px}px * var(--ha-font-size-scale));" for name, px in _HA_FONT_SIZES.items()],
 ]
+# Much text has no size of its own: it inherits the page's, which is 14px on the
+# root (Home Assistant's medium size at a scale of 1) and is already computed by
+# the time it is inherited. Restating it from the scaled medium size, where the
+# sizes are declared, makes that text follow too. At a scale of 1 it is the same 14px.
+_FONT_BASE_LINE = "font-size: var(--ha-font-size-m);"
 
 # &base vars that legitimately depend on the primary/secondary text-color chain
 # but are deliberately NOT in _FORCE_RECOMPUTE_TEXT_VARS above, so the drift
@@ -276,10 +281,10 @@ def expand_force_recompute_markers(text: str) -> str:
                 out_lines.append(f"{indent}--{name}: {value};")
         elif line.strip() == _FONT_SCALE_MARKER:
             indent = line[: len(line) - len(line.lstrip())]
-            out_lines.extend(indent + declaration for declaration in _FONT_SCALE_LINES)
+            out_lines.extend(indent + declaration for declaration in [*_FONT_SCALE_LINES, _FONT_BASE_LINE])
         elif line.strip() == _FONT_SIZES_MARKER:
             indent = line[: len(line) - len(line.lstrip())]
-            out_lines.extend(indent + declaration for declaration in _FONT_SCALE_LINES[1:])
+            out_lines.extend(indent + declaration for declaration in [*_FONT_SCALE_LINES[1:], _FONT_BASE_LINE])
         else:
             out_lines.append(line)
     return "\n".join(out_lines)

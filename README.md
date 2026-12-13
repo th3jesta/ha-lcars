@@ -210,6 +210,7 @@ Create them by going to ``Settings`` → ``Devices & Services`` → ``Helpers`` 
   - If not created: 24px
 - **LCARS Font Scale** — helper type **Number** (entity id should be `input_number.lcars_font_scale`)
   - Scales the text of cards, lists, entity rows, the dashboard tabs, settings pages and dialogs. `1` is the normal size, `1.3` is 30% larger
+  - With the JavaScript file from step III installed, the scale reaches all text, including the rows, filters and buttons of the settings pages (Home Assistant sizes those from the page's root font size, which only the script can set). Without it, those stay at their normal size
   - Min value: 0.75, Max value: 1.5, Step size: 0.05 (the theme accepts 0.5 to 2; Home Assistant's own tiles start to clip their text above about 1.3)
   - The sidebar keeps its own **LCARS Menu Font** size. If you did not create that helper, the sidebar follows this one
   - Not scaled: the clock in the header, the `button-bar-*` text and the large value in `entity-*` rows, which are sized to their bars

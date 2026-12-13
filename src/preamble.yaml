@@ -516,10 +516,6 @@
          each card a set of variables it does not need. */
       :host(.text-scale) {
         /* LCARS_FONT_SIZES */
-        /* Most card text has no size of its own: it inherits the page's, which
-           Home Assistant sets once, higher up, from the medium size. Restate it
-           here so that text follows this card's scale too. */
-        font-size: var(--ha-font-size-m);
       }
       
       /* =============================================== */
@@ -1404,7 +1400,7 @@
               margin-block: 5px;
               height: 60px;
               padding: 0px max(15px, var(--list-border-right)) 0px max(15px, var(--list-border-left));
-              font-size: calc(1.2rem * var(--ha-font-size-scale, 1));
+              font-size: calc(16.8px * var(--ha-font-size-scale, 1)); /* was 1.2rem: in px, so it does not scale twice when lcars.js scales the root font size */
 
               h2 {
                 padding-bottom: 0.15em;
@@ -1489,7 +1485,7 @@
               background-color: var(--lcars-background-color);
             }
             :is(ha-check-list-item, ha-list-item-option) .summary {
-              font-size: calc(1.2rem * var(--ha-font-size-scale, 1));
+              font-size: calc(16.8px * var(--ha-font-size-scale, 1)); /* was 1.2rem: in px, so it does not scale twice when lcars.js scales the root font size */
               position: absolute;
               right: max(8px, var(--list-border-right));
               bottom: 8px;

@@ -99,6 +99,76 @@ class DashSound {
   }
 }
 
+// ---- Text size -------------------------------------------------------------
+// The optional LCARS Font Scale helper (input_number.lcars_font_scale; 1 is the
+// normal size). The theme itself scales what it can reach through UIX: the text
+// Home Assistant sizes with its --ha-font-size-* variables. But Home Assistant
+// also sizes text in rem (the rows of every settings table, filters, search
+// boxes), and a rem follows the font size of the page's root element, which no
+// theme can reach. This sets it there: the root's font size and
+// --ha-font-size-scale, so every page and dialog follows the helper, from the
+// first page load.
+//
+// Only while an LCARS theme is active, and only when the helper exists. It
+// listens to the state updates the frontend already receives (no subscription
+// of its own, so it works for users who are not administrators).
+const LCARS_FONT_SCALE = 'input_number.lcars_font_scale'
+const LCARS_ROOT_FONT_PX = 14 // Home Assistant's root font size
+
+class FontScale {
+  applied = 1
+
+  constructor() {
+    this.start()
+  }
+
+  hass = () => document.querySelector('home-assistant')?.hass
+
+  // The user's own theme choice, else the default one
+  lcarsTheme = () => {
+    const hass = this.hass()
+    return String(hass?.selectedTheme?.theme || hass?.themes?.theme || '').includes('LCARS')
+  }
+
+  scale = (states = this.hass()?.states) => {
+    const value = Number(states?.[LCARS_FONT_SCALE]?.state)
+    if (!this.lcarsTheme() || !Number.isFinite(value) || value <= 0) return 1
+    return Math.min(2, Math.max(0.5, value))
+  }
+
+  apply = (states) => {
+    const scale = this.scale(states)
+    if (scale === this.applied) return
+    this.applied = scale
+    const root = document.documentElement
+    if (scale === 1) {
+      root.style.removeProperty('font-size')
+      root.style.removeProperty('--ha-font-size-scale')
+    } else {
+      root.style.setProperty('font-size', `${LCARS_ROOT_FONT_PX * scale}px`)
+      root.style.setProperty('--ha-font-size-scale', String(scale))
+    }
+  }
+
+  start = async () => {
+    try {
+      await customElements.whenDefined('home-assistant')
+      while (!this.hass()?.connection) await new Promise(resolve => setTimeout(resolve, 250))
+      this.apply()
+      const ha = document.querySelector('home-assistant')
+      // a theme change (the picker, or a reload of the themes)
+      ha.addEventListener('settheme', () => setTimeout(() => this.apply(), 0))
+      const connection = this.hass().connection
+      // The frontend's own entity collection: called on every state update it gets
+      const entities = connection._ent
+      if (entities?.subscribe) entities.subscribe(states => this.apply(states))
+      else setInterval(() => this.apply(), 3000)
+    } catch (ex) { }
+  }
+}
+
+new FontScale()
+
 Promise.all([
   customElements.whenDefined('ha-panel-lovelace'),
   customElements.whenDefined('hui-masonry-view')
