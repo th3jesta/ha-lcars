@@ -256,6 +256,106 @@ def expand_force_recompute_markers(text: str) -> str:
     return "\n".join(out_lines)
 
 
+# The preamble block that holds the UIX (card-mod) style blocks.
+_STYLE_BLOCKS_ANCHOR = "&card-mod-css"
+_LITERAL_MARKER_RE = re.compile(r"^(?P<indent> *)(?P<key>.+?):\s*(?:&\S+\s+)?\|\s*$")
+
+
+def minify_style_blocks(text: str) -> str:
+    """Strip what a browser never needs from the style blocks of the preamble:
+    CSS comments, blank lines and the indentation of the CSS inside each block
+    (about a quarter of their size). The source stays as readable as it is;
+    only the generated file changes.
+
+    Every YAML line (the block keys, the selector-path keys of the `-yaml`
+    blocks and their `|` markers) is kept exactly, and no CSS token is touched:
+    a line keeps its text and its place in the order. check_minified() proves
+    the blocks are the same CSS afterwards.
+    """
+    lines = text.split("\n")
+    start = next((i for i, line in enumerate(lines) if _STYLE_BLOCKS_ANCHOR in line and not line.startswith(" ")), None)
+    if start is None:
+        return text
+    out = lines[: start + 1]
+    # Open literal scalars, innermost last: (indent of its key, "yaml" | "css").
+    # A `-yaml` block is YAML inside (keys, nested maps, `|` scalars of CSS).
+    scalars: list[tuple[int, str]] = []
+    in_comment = False
+    for line in lines[start + 1 :]:
+        if not line.strip():
+            continue
+        indent = len(line) - len(line.lstrip(" "))
+        while scalars and indent <= scalars[-1][0]:
+            scalars.pop()
+            in_comment = False
+        if scalars and scalars[-1][1] == "css":
+            # CSS: drop comments (they may span lines), then the line if nothing is left
+            kept = ""
+            rest = line.strip()
+            while rest:
+                if in_comment:
+                    end = rest.find("*/")
+                    if end < 0:
+                        rest = ""
+                    else:
+                        rest = rest[end + 2 :]
+                        in_comment = False
+                        if kept and not kept.endswith(" "):
+                            kept += " "
+                else:
+                    begin = rest.find("/*")
+                    if begin < 0:
+                        kept += rest
+                        rest = ""
+                    else:
+                        kept += rest[:begin]
+                        rest = rest[begin + 2 :]
+                        in_comment = True
+            kept = kept.strip()
+            if kept:
+                out.append(" " * (scalars[-1][0] + 2) + kept)
+            continue
+        if not scalars and line.lstrip().startswith("#"):
+            continue  # a YAML comment between blocks
+        marker = _LITERAL_MARKER_RE.match(line)
+        if marker:
+            inside_yaml = bool(scalars) and scalars[-1][1] == "yaml"
+            kind = "css" if inside_yaml or not marker.group("key").strip().endswith("-yaml") else "yaml"
+            scalars.append((indent, kind))
+        out.append(line.rstrip())
+    return "\n".join(out)
+
+
+def _canonical_css(css: str) -> str:
+    """CSS reduced to its tokens: no comments, whitespace runs as one space."""
+    return re.sub(r"\s+", " ", re.sub(r"/\*.*?\*/", " ", css, flags=re.S)).strip()
+
+
+def _canonical_block(value: object, is_yaml: bool) -> object:
+    if is_yaml and isinstance(value, str):
+        value = yaml.safe_load(value)
+    if isinstance(value, dict):
+        return {k: _canonical_block(v, False) for k, v in value.items()}
+    return _canonical_css(str(value))
+
+
+def check_minified(before: str, after: str) -> None:
+    """Fail unless every style block is the same CSS before and after minifying,
+    and nothing else in the preamble changed."""
+    a, b = yaml.safe_load(before), yaml.safe_load(after)
+    for key in a:
+        if not isinstance(a[key], dict) or not any(str(k).startswith("card-mod-") for k in a[key]):
+            if a[key] != b.get(key):
+                sys.exit(f"ERROR: minifying changed the preamble block {key!r}")
+            continue
+        if list(a[key]) != list(b[key]):
+            sys.exit("ERROR: minifying changed the list of style blocks")
+        for name, value in a[key].items():
+            is_yaml = str(name).endswith("-yaml")
+            if _canonical_block(value, is_yaml) != _canonical_block(b[key][name], is_yaml):
+                sys.exit(f"ERROR: minifying changed the CSS of {name}")
+
+
 def check_force_recompute_drift(base_vars: dict) -> None:
     """Warn if any &base var depends on the primary/secondary text-color chain
     but is missing from _FORCE_RECOMPUTE_TEXT_VARS (and isn't an explicitly
@@ -581,6 +681,9 @@ def main() -> None:
     palette, base_vars = load_preamble_vars(PREAMBLE_FILE)
     check_force_recompute_drift(base_vars)
     preamble = expand_force_recompute_markers(PREAMBLE_FILE.read_text().rstrip())
+    minified = minify_style_blocks(preamble)
+    check_minified(preamble, minified)
+    preamble = minified
 
     chunks: list[str] = [
         preamble,
