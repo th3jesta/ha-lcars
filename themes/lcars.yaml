@@ -434,6 +434,7 @@
     --ha-font-size-3xl: calc(28px * var(--ha-font-size-scale));
     --ha-font-size-4xl: calc(32px * var(--ha-font-size-scale));
     --ha-font-size-5xl: calc(40px * var(--ha-font-size-scale));
+    font-size: var(--ha-font-size-m);
     {% if is_state('input_boolean.lcars_texture', 'on') %}
     &::before {
     content: "";
@@ -1307,7 +1308,7 @@
       margin-block: 5px;
       height: 60px;
       padding: 0px max(15px, var(--list-border-right)) 0px max(15px, var(--list-border-left));
-      font-size: calc(1.2rem * var(--ha-font-size-scale, 1));
+      font-size: calc(16.8px * var(--ha-font-size-scale, 1));
       h2 {
       padding-bottom: 0.15em;
       }
@@ -1383,7 +1384,7 @@
       background-color: var(--lcars-background-color);
       }
       :is(ha-check-list-item, ha-list-item-option) .summary {
-      font-size: calc(1.2rem * var(--ha-font-size-scale, 1));
+      font-size: calc(16.8px * var(--ha-font-size-scale, 1));
       position: absolute;
       right: max(8px, var(--list-border-right));
       bottom: 8px;
@@ -2323,6 +2324,7 @@
       --ha-font-size-3xl: calc(28px * var(--ha-font-size-scale));
       --ha-font-size-4xl: calc(32px * var(--ha-font-size-scale));
       --ha-font-size-5xl: calc(40px * var(--ha-font-size-scale));
+      font-size: var(--ha-font-size-m);
       --lcars-primary-text: var(--lcars-text-light);
       --lcars-secondary-text: var(--lcars-text-light);
       --primary-text-color: var(--lcars-primary-text);
@@ -2363,6 +2365,7 @@
       --ha-font-size-3xl: calc(28px * var(--ha-font-size-scale));
       --ha-font-size-4xl: calc(32px * var(--ha-font-size-scale));
       --ha-font-size-5xl: calc(40px * var(--ha-font-size-scale));
+      font-size: var(--ha-font-size-m);
       --lcars-primary-text: var(--lcars-text-light);
       --lcars-secondary-text: var(--lcars-text-light);
       --primary-text-color: var(--lcars-primary-text);
