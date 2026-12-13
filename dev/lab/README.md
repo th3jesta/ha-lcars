@@ -41,3 +41,5 @@ later difference can be told from noise.
 
 A variant is shown in the test page only. Home Assistant keeps a user's theme
 choice on the server, so the scripts never select a theme.
+
+The investigation these tools were built for, with its results, is in [REPORT.md](REPORT.md).
