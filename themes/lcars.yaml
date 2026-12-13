@@ -424,6 +424,16 @@
 (DO NOT USE/MODIFY)=== card-mod CSS: &card-mod-css # Card modifications
   card-mod-drawer: |
     :host {
+    --ha-font-size-scale: {{ [[states('input_number.lcars_font_scale') | float(1), 0.5] | max, 2] | min if has_value('input_number.lcars_font_scale') else 1 }};
+    --ha-font-size-xs: calc(10px * var(--ha-font-size-scale));
+    --ha-font-size-s: calc(12px * var(--ha-font-size-scale));
+    --ha-font-size-m: calc(14px * var(--ha-font-size-scale));
+    --ha-font-size-l: calc(16px * var(--ha-font-size-scale));
+    --ha-font-size-xl: calc(20px * var(--ha-font-size-scale));
+    --ha-font-size-2xl: calc(24px * var(--ha-font-size-scale));
+    --ha-font-size-3xl: calc(28px * var(--ha-font-size-scale));
+    --ha-font-size-4xl: calc(32px * var(--ha-font-size-scale));
+    --ha-font-size-5xl: calc(40px * var(--ha-font-size-scale));
     {% if is_state('input_boolean.lcars_texture', 'on') %}
     &::before {
     content: "";
@@ -1285,7 +1295,7 @@
       margin-block: 5px;
       height: 60px;
       padding: 0px max(15px, var(--list-border-right)) 0px max(15px, var(--list-border-left));
-      font-size: 1.2rem;
+      font-size: calc(1.2rem * var(--ha-font-size-scale, 1));
       h2 {
       padding-bottom: 0.15em;
       }
@@ -1361,7 +1371,7 @@
       background-color: var(--lcars-background-color);
       }
       :is(ha-check-list-item, ha-list-item-option) .summary {
-      font-size: 1.2rem;
+      font-size: calc(1.2rem * var(--ha-font-size-scale, 1));
       position: absolute;
       right: max(8px, var(--list-border-right));
       bottom: 8px;
@@ -1546,7 +1556,7 @@
       border-bottom-left-radius: 0px;
       padding: 0px 12px 6px 3px;
       white-space: unset;
-      font-size: 14px;
+      font-size: calc(14px * var(--ha-font-size-scale, 1));
       box-sizing: border-box;
       height: var(--lcars-height);
       display: flex;
@@ -1804,7 +1814,7 @@
       --lcars-live-horizontal-border: {{ states('input_number.lcars_horizontal') if has_value('input_number.lcars_horizontal') else 10 }}px;
       --lcars-live-vertical-border: {{ states('input_number.lcars_vertical') if has_value('input_number.lcars_vertical') else 35 }}px;
       --lcars-global-readout-width: {{ states('sensor.lcars_readout_width') if has_value('sensor.lcars_readout_width') else 'unset' }};
-      --menu-font-size: {{ states('input_number.lcars_menu_font') if has_value('input_number.lcars_menu_font') else 24 }}px !important;
+      --menu-font-size: {{ states('input_number.lcars_menu_font') ~ 'px' if has_value('input_number.lcars_menu_font') else 'calc(24px * var(--ha-font-size-scale, 1))' }} !important;
       --lcars-sound: {{ true if is_state('input_boolean.lcars_sound', 'on') else false }};
       --lcars-texture: {{ true if is_state('input_boolean.lcars_texture', 'on') else false }};
       }
@@ -2005,7 +2015,7 @@
         .: |
           div.dashboard-alert-title {
           text-transform: uppercase;
-          font-size: 30px !important;
+          font-size: calc(30px * var(--ha-font-size-scale, 1)) !important;
           line-height: 1;
           border-inline: 30px solid var(--lcars-alert-color);
           border-top-left-radius: 25px;
@@ -2073,7 +2083,7 @@
         .: |
           .title{
           text-transform: uppercase;
-          font-size: 30px !important;
+          font-size: calc(30px * var(--ha-font-size-scale, 1)) !important;
           line-height: 1;
           border-inline: 30px solid var(--lcars-alert-yellow);
           border-top-left-radius: 25px;
@@ -2106,7 +2116,7 @@
         .: |
           .title{
           text-transform: uppercase;
-          font-size: 30px !important;
+          font-size: calc(30px * var(--ha-font-size-scale, 1)) !important;
           line-height: 1;
           border-inline: 30px solid var(--lcars-alert-red);
           border-top-left-radius: 25px;
@@ -2291,6 +2301,16 @@
   card-mod-dialog-yaml: |
     .: |
       :host {
+      --ha-font-size-scale: {{ [[states('input_number.lcars_font_scale') | float(1), 0.5] | max, 2] | min if has_value('input_number.lcars_font_scale') else 1 }};
+      --ha-font-size-xs: calc(10px * var(--ha-font-size-scale));
+      --ha-font-size-s: calc(12px * var(--ha-font-size-scale));
+      --ha-font-size-m: calc(14px * var(--ha-font-size-scale));
+      --ha-font-size-l: calc(16px * var(--ha-font-size-scale));
+      --ha-font-size-xl: calc(20px * var(--ha-font-size-scale));
+      --ha-font-size-2xl: calc(24px * var(--ha-font-size-scale));
+      --ha-font-size-3xl: calc(28px * var(--ha-font-size-scale));
+      --ha-font-size-4xl: calc(32px * var(--ha-font-size-scale));
+      --ha-font-size-5xl: calc(40px * var(--ha-font-size-scale));
       --lcars-primary-text: var(--lcars-text-light);
       --lcars-secondary-text: var(--lcars-text-light);
       --primary-text-color: var(--lcars-primary-text);
@@ -2321,6 +2341,16 @@
   card-mod-more-info-yaml: |
     .: |
       :host {
+      --ha-font-size-scale: {{ [[states('input_number.lcars_font_scale') | float(1), 0.5] | max, 2] | min if has_value('input_number.lcars_font_scale') else 1 }};
+      --ha-font-size-xs: calc(10px * var(--ha-font-size-scale));
+      --ha-font-size-s: calc(12px * var(--ha-font-size-scale));
+      --ha-font-size-m: calc(14px * var(--ha-font-size-scale));
+      --ha-font-size-l: calc(16px * var(--ha-font-size-scale));
+      --ha-font-size-xl: calc(20px * var(--ha-font-size-scale));
+      --ha-font-size-2xl: calc(24px * var(--ha-font-size-scale));
+      --ha-font-size-3xl: calc(28px * var(--ha-font-size-scale));
+      --ha-font-size-4xl: calc(32px * var(--ha-font-size-scale));
+      --ha-font-size-5xl: calc(40px * var(--ha-font-size-scale));
       --lcars-primary-text: var(--lcars-text-light);
       --lcars-secondary-text: var(--lcars-text-light);
       --primary-text-color: var(--lcars-primary-text);
@@ -2365,7 +2395,7 @@
       border-right: 0px !important;
       border-top-left-radius: 80px;
       box-shadow: var(--lcars-background-color) 0px -130px 0px 0px;
-      --menu-font-size: {{ states('input_number.lcars_menu_font') if has_value('input_number.lcars_menu_font') else 24 }}px;
+      --menu-font-size: {{ states('input_number.lcars_menu_font') ~ 'px' if has_value('input_number.lcars_menu_font') else 'calc(24px * var(--ha-font-size-scale, 1))' }};
       }
       .title {
       display: none !important;
