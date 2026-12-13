@@ -180,6 +180,13 @@ for (let r = 0; r < RUNS; r++) {
     await page.close();
     if (device !== 'tablet') await ctx.close();
 }
+if (device === 'tablet') {
+    // the runs hid the sidebar in the tablet's browser: give the setting back
+    const page = await context.newPage();
+    await page.goto(`${BASE}/manifest.json`, { waitUntil: 'domcontentloaded' }).catch(() => {});
+    await page.evaluate(() => { try { localStorage.removeItem('dockedSidebar'); } catch { /* another origin */ } }).catch(() => {});
+    await page.close();
+}
 if (device !== 'tablet') await browser.close(); else await browser.close().catch(() => {});
 client.close();
 

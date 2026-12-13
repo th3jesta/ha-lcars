@@ -16,6 +16,12 @@ to `http://localhost:8123`.
 | `shots.mjs --tag=<name>` | Pictures of every view and of the chrome (header, sidebar, a more-info dialog, the profile page) for a spread of variants, each taken once it has stopped changing |
 | `compare.mjs <a> <b>` | Pixel comparison of two picture sets; differences are drawn in `out/diff-<a>-<b>/` |
 | `metrics.mjs --tag=<name>` | Theme data size, websocket traffic, template subscriptions, style nodes, time until cards are styled, style and layout time per view; on this machine (CPU throttled) or on a tablet over adb |
+| `summary.mjs <a> <b>` | Two metrics runs side by side |
+| `install.mjs [--ref=master] [--file=<path>]` | Installs `themes/lcars.yaml` (or a git ref's, or any file) into the Home Assistant's themes folder and reloads themes |
+| `install-js.mjs [--remove]` | Registers `lcars.js` from this checkout as a dashboard resource, or removes it |
+| `font-scale.mjs <factor>` | Sets `input_number.lcars_font_scale` |
+| `uix-options.mjs [--icons=off] [--hash=off] [--throttle=<ms>] [--dialog=late] [--reset]` | Shows or sets UIX's performance settings |
+| `selectors.mjs` | Chrome's selector statistics and a trace breakdown for one view opening |
 
 ## The routine
 
