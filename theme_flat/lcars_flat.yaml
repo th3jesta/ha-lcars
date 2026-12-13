@@ -245,8 +245,14 @@
   lcards-yellow-lightest: "#f5f5dc"
 
   # Shapes
-  lcars-vertical-border: 35px
-  lcars-horizontal-border: 10px
+  # The border widths follow the LCARS Vertical / Horizontal helpers on a dashboard:
+  # the root block (card-mod-root-yaml, #view) reads the helpers once and publishes
+  # them as --lcars-live-*. Written this way, a card or view with its own theme
+  # (Home Assistant writes these keys inline on it) resolves to the helper's value
+  # again by itself, so no card needs a template of its own. Elsewhere (settings,
+  # dialogs) there is no live value and the fixed width applies.
+  lcars-vertical-border: var(--lcars-live-vertical-border, 35px)
+  lcars-horizontal-border: var(--lcars-live-horizontal-border, 10px)
   lcars-outer-radius: 34px
   lcars-inner-radius: 20px
   # Calculated
@@ -417,6 +423,20 @@
 # ======================================================= #
 (DO NOT USE/MODIFY)=== card-mod CSS: &card-mod-css # Card modifications
   card-mod-drawer: |
+    :host {
+      --ha-font-size-scale: {{ [[states('input_number.lcars_font_scale') | float(1), 0.5] | max, 2] | min if has_value('input_number.lcars_font_scale') else 1 }};
+      --ha-font-size-xs: calc(10px * var(--ha-font-size-scale));
+      --ha-font-size-s: calc(12px * var(--ha-font-size-scale));
+      --ha-font-size-m: calc(14px * var(--ha-font-size-scale));
+      --ha-font-size-l: calc(16px * var(--ha-font-size-scale));
+      --ha-font-size-xl: calc(20px * var(--ha-font-size-scale));
+      --ha-font-size-2xl: calc(24px * var(--ha-font-size-scale));
+      --ha-font-size-3xl: calc(28px * var(--ha-font-size-scale));
+      --ha-font-size-4xl: calc(32px * var(--ha-font-size-scale));
+      --ha-font-size-5xl: calc(40px * var(--ha-font-size-scale));
+      font-size: var(--ha-font-size-m);
+    }
+
     {% if is_state('input_boolean.lcars_texture', 'on') %}
     :host::before {
       content: "";
@@ -450,11 +470,6 @@
   card-mod-card-yaml: &card-mod-card |
     .: |
       :host {
-        --lcars-horizontal-border: {{ states('input_number.lcars_horizontal') if has_value('input_number.lcars_horizontal') else 10 }}px !important;
-        --lcars-vertical-border: {{ states('input_number.lcars_vertical') if has_value('input_number.lcars_vertical') else 35 }}px !important;
-        --lcars-middle-vertical-border: {{ states('input_number.lcars_vertical') if has_value('input_number.lcars_vertical') else 35 }}px !important;
-        --lcars-sound: {{ true if is_state('input_boolean.lcars_sound', 'on') else false }};
-        --lcars-texture: {{ true if is_state('input_boolean.lcars_texture', 'on') else false }};
         font-family: var(--font-family) !important;
         --md-sys-color-primary: var(--lcars-ui-quaternary) !important;
         --lcars-primary-text: var(--lcars-ui-quaternary-text) !important;
@@ -481,6 +496,19 @@
       :host:not(.type-undefined):not(.type-custom-grid-layout),
       :host > ha-card:not(.type-undefined):not(.type-custom-grid-layout) {
         height: 100%;
+      }
+
+      :host(.text-scale) {
+        --ha-font-size-xs: calc(10px * var(--ha-font-size-scale));
+        --ha-font-size-s: calc(12px * var(--ha-font-size-scale));
+        --ha-font-size-m: calc(14px * var(--ha-font-size-scale));
+        --ha-font-size-l: calc(16px * var(--ha-font-size-scale));
+        --ha-font-size-xl: calc(20px * var(--ha-font-size-scale));
+        --ha-font-size-2xl: calc(24px * var(--ha-font-size-scale));
+        --ha-font-size-3xl: calc(28px * var(--ha-font-size-scale));
+        --ha-font-size-4xl: calc(32px * var(--ha-font-size-scale));
+        --ha-font-size-5xl: calc(40px * var(--ha-font-size-scale));
+        font-size: var(--ha-font-size-m);
       }
 
       :host(.header-left),
@@ -1975,7 +2003,7 @@
         margin-block: 5px;
         height: 60px;
         padding: 0px max(15px, var(--list-border-right)) 0px max(15px, var(--list-border-left));
-        font-size: 1.2rem;
+        font-size: calc(16.8px * var(--ha-font-size-scale, 1));
       }
 
       :host(.type-todo-list) > ha-card ha-sortable > ha-list .header h2,
@@ -2148,7 +2176,7 @@
       ha-card.type-todo-list ha-sortable > ha-listha-list-item-option .summary,
       ha-card.type-todo-list ha-sortable > ha-list-selectableha-check-list-item .summary,
       ha-card.type-todo-list ha-sortable > ha-list-selectableha-list-item-option .summary {
-        font-size: 1.2rem;
+        font-size: calc(16.8px * var(--ha-font-size-scale, 1));
         position: absolute;
         right: max(8px, var(--list-border-right));
         bottom: 8px;
@@ -2349,14 +2377,10 @@
       h1 {
         font-weight: normal;
       }
-  # ===================================================== #
-  #             Entities Cards Modifications              #
-  # ===================================================== #
   card-mod-row-yaml: &card-mod-row |
     .: |
       :host {
         --lcars-height: 60px;
-        --lcars-global-readout-width: {{ states('sensor.lcars_readout_width') if has_value('sensor.lcars_readout_width') else 'unset' }};
         --lcars-inner-readout-width: var(--lcars-readout-width, var(--lcars-global-readout-width, var(--lcars-vertical-border, 150px)));
       }
 
@@ -2437,7 +2461,7 @@
           border-bottom-left-radius: 0px;
           padding: 0px 12px 6px 3px;
           white-space: unset;
-          font-size: 14px;
+          font-size: var(--ha-font-size-m);
           box-sizing: border-box;
           height: var(--lcars-height);
           display: flex;
@@ -2466,19 +2490,19 @@
         }
       }
 
-      @container style(--lcars-entity-class: "entity-lozenge-right") 
-              or style(--lcars-entity-class: "entity-barrel-right") 
-              or style(--lcars-entity-class: "entity-bullet-right")  
-              or style(--lcars-entity-class: "entity-capped-right") {
+      @container style(--lcars-entity-class: "entity-lozenge-right")
+      or style(--lcars-entity-class: "entity-barrel-right")
+      or style(--lcars-entity-class: "entity-bullet-right")
+      or style(--lcars-entity-class: "entity-capped-right") {
         state-badge {
           order: 2;
         }
       }
 
-      @container style(--lcars-entity-class: "entity-lozenge-right") 
-              or style(--lcars-entity-class: "entity-barrel-right") 
-              or style(--lcars-entity-class: "entity-bullet-right")  
-              or style(--lcars-entity-class: "entity-capped-right") {
+      @container style(--lcars-entity-class: "entity-lozenge-right")
+      or style(--lcars-entity-class: "entity-barrel-right")
+      or style(--lcars-entity-class: "entity-bullet-right")
+      or style(--lcars-entity-class: "entity-capped-right") {
         div.info.text-content {
           order: 0;
           padding: 0px 3px 6px 12px;
@@ -2486,10 +2510,10 @@
         }
       }
 
-      @container style(--lcars-entity-class: "entity-lozenge-right") 
-              or style(--lcars-entity-class: "entity-barrel-right") 
-              or style(--lcars-entity-class: "entity-bullet-right")  
-              or style(--lcars-entity-class: "entity-capped-right") {
+      @container style(--lcars-entity-class: "entity-lozenge-right")
+      or style(--lcars-entity-class: "entity-barrel-right")
+      or style(--lcars-entity-class: "entity-bullet-right")
+      or style(--lcars-entity-class: "entity-capped-right") {
         div.value.text-content .state {
           text-align: left;
         }
@@ -2499,20 +2523,20 @@
         overflow: hidden;
       }
 
-      @container style(--lcars-entity-class: "entity-lozenge-left") 
-              or style(--lcars-entity-class: "entity-lozenge-right") 
-              or style(--lcars-entity-class: "entity-bullet-left")  
-              or style(--lcars-entity-class: "entity-capped-right") {
+      @container style(--lcars-entity-class: "entity-lozenge-left")
+      or style(--lcars-entity-class: "entity-lozenge-right")
+      or style(--lcars-entity-class: "entity-bullet-left")
+      or style(--lcars-entity-class: "entity-capped-right") {
         :host {
           border-top-left-radius: 9999px;
           border-bottom-left-radius: 9999px;
         }
       }
 
-      @container style(--lcars-entity-class: "entity-lozenge-left") 
-              or style(--lcars-entity-class: "entity-lozenge-right") 
-              or style(--lcars-entity-class: "entity-bullet-right")  
-              or style(--lcars-entity-class: "entity-capped-left") {
+      @container style(--lcars-entity-class: "entity-lozenge-left")
+      or style(--lcars-entity-class: "entity-lozenge-right")
+      or style(--lcars-entity-class: "entity-bullet-right")
+      or style(--lcars-entity-class: "entity-capped-left") {
         :host {
           border-top-right-radius: 9999px;
           border-bottom-right-radius: 9999px;
@@ -2532,10 +2556,10 @@
       }
 
       @container style(--lcars-capped: false) {
-        @container style(--lcars-entity-class: "entity-lozenge-left") 
-                or style(--lcars-entity-class: "entity-bullet-left") 
-                or style(--lcars-entity-class: "entity-barrel-left")  
-                or style(--lcars-entity-class: "entity-capped-left") {
+        @container style(--lcars-entity-class: "entity-lozenge-left")
+      or style(--lcars-entity-class: "entity-bullet-left")
+      or style(--lcars-entity-class: "entity-barrel-left")
+      or style(--lcars-entity-class: "entity-capped-left") {
           :host {
             border-top-left-radius: 0;
             border-bottom-left-radius: 0;
@@ -2544,19 +2568,16 @@
       }
 
       @container style(--lcars-capped: false) {
-        @container style(--lcars-entity-class: "entity-lozenge-right") 
-                or style(--lcars-entity-class: "entity-barrel-right") 
-                or style(--lcars-entity-class: "entity-bullet-right")  
-                or style(--lcars-entity-class: "entity-capped-right") {
+        @container style(--lcars-entity-class: "entity-lozenge-right")
+      or style(--lcars-entity-class: "entity-barrel-right")
+      or style(--lcars-entity-class: "entity-bullet-right")
+      or style(--lcars-entity-class: "entity-capped-right") {
           :host {
             border-top-right-radius: 9999px;
             border-bottom-right-radius: 9999px;
           }
         }
       }
-  # ===================================================== #
-  #          TOOLBAR AND DASHBOARD MODIFICATIONS          #
-  # ===================================================== #
   card-mod-root-yaml: &card-mod-root |
     ha-tab-group$: |
       :host {
@@ -2587,8 +2608,13 @@
       :host > div.tab {
         border-right: 4px solid var(--lcars-background-color);
         text-align: center;
-        display: block;
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+        box-sizing: border-box;
+        height: 100%;
         min-height: 40px;
+        padding-block: 0 !important;
       }
 
       :host([aria-selected="true"]),
@@ -2750,7 +2776,10 @@
         --lcars-horizontal-border: {{ states('input_number.lcars_horizontal') if has_value('input_number.lcars_horizontal') else 10 }}px !important;
         --lcars-vertical-border: {{ states('input_number.lcars_vertical') if has_value('input_number.lcars_vertical') else 35 }}px !important;
         --lcars-middle-vertical-border: {{ states('input_number.lcars_vertical') if has_value('input_number.lcars_vertical') else 35 }}px !important;
-        --menu-font-size: {{ states('input_number.lcars_menu_font') if has_value('input_number.lcars_menu_font') else 24 }}px !important;
+        --lcars-live-horizontal-border: {{ states('input_number.lcars_horizontal') if has_value('input_number.lcars_horizontal') else 10 }}px;
+        --lcars-live-vertical-border: {{ states('input_number.lcars_vertical') if has_value('input_number.lcars_vertical') else 35 }}px;
+        --lcars-global-readout-width: {{ states('sensor.lcars_readout_width') if has_value('sensor.lcars_readout_width') else 'unset' }};
+        --menu-font-size: {{ states('input_number.lcars_menu_font') ~ 'px' if has_value('input_number.lcars_menu_font') else 'calc(24px * var(--ha-font-size-scale, 1))' }} !important;
         --lcars-sound: {{ true if is_state('input_boolean.lcars_sound', 'on') else false }};
         --lcars-texture: {{ true if is_state('input_boolean.lcars_texture', 'on') else false }};
       }
@@ -2776,9 +2805,6 @@
         --lcars-sound: true;
       }
       {% endif %}
-  # ===================================================== #
-  #                 CONFIG MODIFICATIONS                  #
-  # ===================================================== #
   card-mod-config-yaml: &card-mod-config |
     .: |
       :host {
@@ -2921,6 +2947,14 @@
           margin-block: 5px;
         }
 
+        ha-list-nav ha-list-item-button::part(headline) {
+          font-size: var(--ha-font-size-l);
+        }
+
+        ha-list-nav ha-list-item-button::part(supporting-text) {
+          font-size: var(--ha-font-size-m);
+        }
+
         ha-list-nav ha-list-item-button:first-child {
           background-color: var(--lcars-card-top-color);
           --primary-text-color: var(--lcars-card-top-text);
@@ -2945,7 +2979,7 @@
         .: |
           div.dashboard-alert-title {
             text-transform: uppercase;
-            font-size: 30px !important;
+            font-size: calc(30px * var(--ha-font-size-scale, 1)) !important;
             line-height: 1;
             border-inline: 30px solid var(--lcars-alert-color);
             border-top-left-radius: 25px;
@@ -2956,13 +2990,21 @@
             border-bottom-left-radius: 25px;
             border-bottom-right-radius: 25px;
           }
-        "ha-config-navigation $ ha-config-navigation-list$": | 
+        "ha-config-navigation $ ha-config-navigation-list$": |
           ha-list-nav ha-list-item-button {
             background-color: var(--lcars-card-mid-color);
             --primary-text-color: var(--lcars-card-mid-text);
             --secondary-text-color: color-mix(in oklch, var(--primary-text-color) 80%, transparent);
             border-radius: 999px;
             margin-block: 5px;
+          }
+
+          ha-list-nav ha-list-item-button::part(headline) {
+            font-size: var(--ha-font-size-l);
+          }
+
+          ha-list-nav ha-list-item-button::part(supporting-text) {
+            font-size: var(--ha-font-size-m);
           }
 
           ha-list-nav ha-list-item-button:first-child {
@@ -2985,6 +3027,14 @@
             background-color: color-mix(in srgb, var(--lcars-alert-red), transparent 66%);
             margin: 5px 30px;
           }
+
+          ha-list-base ha-list-item-button::part(headline) {
+            font-size: var(--ha-font-size-l);
+          }
+
+          ha-list-base ha-list-item-button::part(supporting-text) {
+            font-size: var(--ha-font-size-m);
+          }
         "ha-config-updates$": |
           ha-list-base {
             padding-block: 5px;
@@ -2993,6 +3043,14 @@
           ha-list-base ha-list-item-button {
             background-color: color-mix(in srgb, var(--lcars-alert-yellow), transparent 66%);
             margin: 5px 30px;
+          }
+
+          ha-list-base ha-list-item-button::part(headline) {
+            font-size: var(--ha-font-size-l);
+          }
+
+          ha-list-base ha-list-item-button::part(supporting-text) {
+            font-size: var(--ha-font-size-m);
           }
         "$": |
           :host {
@@ -3015,7 +3073,7 @@
         .: |
           .title {
             text-transform: uppercase;
-            font-size: 30px !important;
+            font-size: calc(30px * var(--ha-font-size-scale, 1)) !important;
             line-height: 1;
             border-inline: 30px solid var(--lcars-alert-yellow);
             border-top-left-radius: 25px;
@@ -3027,15 +3085,23 @@
             border-bottom-right-radius: 25px;
           }
         "div.card-content ha-config-updates$": |
-            ha-list-base {
-              --md-sys-color-surface: transparent !important;
-              padding-block: 5px;
-            }
+          ha-list-base {
+            --md-sys-color-surface: transparent !important;
+            padding-block: 5px;
+          }
 
-            ha-list-base ha-list-item-button {
-              background-color: color-mix(in srgb, var(--lcars-alert-yellow), transparent 66%);
-              margin: 5px 30px;
-            }
+          ha-list-base ha-list-item-button {
+            background-color: color-mix(in srgb, var(--lcars-alert-yellow), transparent 66%);
+            margin: 5px 30px;
+          }
+
+          ha-list-base ha-list-item-button::part(headline) {
+            font-size: var(--ha-font-size-l);
+          }
+
+          ha-list-base ha-list-item-button::part(supporting-text) {
+            font-size: var(--ha-font-size-m);
+          }
     "ha-config-repairs-dashboard $ hass-subpage div.content":
       "ha-card":
         "$": |
@@ -3049,7 +3115,7 @@
         .: |
           .title {
             text-transform: uppercase;
-            font-size: 30px !important;
+            font-size: calc(30px * var(--ha-font-size-scale, 1)) !important;
             line-height: 1;
             border-inline: 30px solid var(--lcars-alert-red);
             border-top-left-radius: 25px;
@@ -3069,6 +3135,14 @@
           ha-list-base ha-list-item-button {
             background-color: color-mix(in srgb, var(--lcars-alert-red), transparent 66%);
             margin: 5px 30px;
+          }
+
+          ha-list-base ha-list-item-button::part(headline) {
+            font-size: var(--ha-font-size-l);
+          }
+
+          ha-list-base ha-list-item-button::part(supporting-text) {
+            font-size: var(--ha-font-size-m);
           }
     "ha-config-logs $ hass-subpage div search-input.header $ ha-textfield$": |
       label.mdc-text-field--filled {
@@ -3206,9 +3280,6 @@
           --md-list-item-label-text-color: var(--lcars-card-bottom-text);
           --md-list-item-supporting-text-color: var(--lcars-card-bottom-text);
         }
-  # ===================================================== #
-  #             USER PROFILE MODIFICATIONS                #
-  # ===================================================== #
   card-mod-profile-yaml: |
     .: |
       :host {
@@ -3247,12 +3318,20 @@
       div.bottom-bar {
         --header-height: 50px;
       }
-  # ===================================================== #
-  #                 DIALOG MODIFICATIONS                  #
-  # ===================================================== #
   card-mod-dialog-yaml: |
     .: |
       :host {
+        --ha-font-size-scale: {{ [[states('input_number.lcars_font_scale') | float(1), 0.5] | max, 2] | min if has_value('input_number.lcars_font_scale') else 1 }};
+        --ha-font-size-xs: calc(10px * var(--ha-font-size-scale));
+        --ha-font-size-s: calc(12px * var(--ha-font-size-scale));
+        --ha-font-size-m: calc(14px * var(--ha-font-size-scale));
+        --ha-font-size-l: calc(16px * var(--ha-font-size-scale));
+        --ha-font-size-xl: calc(20px * var(--ha-font-size-scale));
+        --ha-font-size-2xl: calc(24px * var(--ha-font-size-scale));
+        --ha-font-size-3xl: calc(28px * var(--ha-font-size-scale));
+        --ha-font-size-4xl: calc(32px * var(--ha-font-size-scale));
+        --ha-font-size-5xl: calc(40px * var(--ha-font-size-scale));
+        font-size: var(--ha-font-size-m);
         --lcars-primary-text: var(--lcars-text-light);
         --lcars-secondary-text: var(--lcars-text-light);
         --primary-text-color: var(--lcars-primary-text);
@@ -3280,12 +3359,20 @@
       :host {
         font-family: var(--font-family);
       }
-  # ===================================================== #
-  #              MORE INFO MODIFICATIONS                  #
-  # ===================================================== #
   card-mod-more-info-yaml: |
     .: |
       :host {
+        --ha-font-size-scale: {{ [[states('input_number.lcars_font_scale') | float(1), 0.5] | max, 2] | min if has_value('input_number.lcars_font_scale') else 1 }};
+        --ha-font-size-xs: calc(10px * var(--ha-font-size-scale));
+        --ha-font-size-s: calc(12px * var(--ha-font-size-scale));
+        --ha-font-size-m: calc(14px * var(--ha-font-size-scale));
+        --ha-font-size-l: calc(16px * var(--ha-font-size-scale));
+        --ha-font-size-xl: calc(20px * var(--ha-font-size-scale));
+        --ha-font-size-2xl: calc(24px * var(--ha-font-size-scale));
+        --ha-font-size-3xl: calc(28px * var(--ha-font-size-scale));
+        --ha-font-size-4xl: calc(32px * var(--ha-font-size-scale));
+        --ha-font-size-5xl: calc(40px * var(--ha-font-size-scale));
+        font-size: var(--ha-font-size-m);
         --lcars-primary-text: var(--lcars-text-light);
         --lcars-secondary-text: var(--lcars-text-light);
         --primary-text-color: var(--lcars-primary-text);
@@ -3317,9 +3404,6 @@
       :host {
         font-family: var(--font-family);
       }
-  # ===================================================== #
-  #                 SIDEBAR MODIFICATIONS                 #
-  # ===================================================== #
   card-mod-sidebar-yaml: &card-mod-sidebar |
     ha-list-item-button$: |
       #item,
@@ -3334,7 +3418,7 @@
         border-right: 0px !important;
         border-top-left-radius: 80px;
         box-shadow: var(--lcars-background-color) 0px -130px 0px 0px;
-        --menu-font-size: {{ states('input_number.lcars_menu_font') if has_value('input_number.lcars_menu_font') else 24 }}px;
+        --menu-font-size: {{ states('input_number.lcars_menu_font') ~ 'px' if has_value('input_number.lcars_menu_font') else 'calc(24px * var(--ha-font-size-scale, 1))' }};
       }
 
       .title {
@@ -3587,10 +3671,9 @@
 # Edit src/themes/<name>.yaml and run generate_themes.py.
 
 LCARS 25C:
-  card-mod-theme: LCARS 25C
+  card-mod-theme: LCARS Default
   <<: *lcars-variables
   <<: *base
-  <<: *card-mod-css
   # UI Colors
   lcars-ui-primary: var(--lcars-primary-gray)
   lcars-ui-primary-text: var(--lcars-text-dark)
@@ -3681,10 +3764,9 @@ LCARS 25C:
       lcars-card-bottom-text: var(--lcars-text-gray)
 
 LCARS 25C (Blue Alert):
-  card-mod-theme: LCARS 25C (Blue Alert)
+  card-mod-theme: LCARS Default
   <<: *lcars-variables
   <<: *base
-  <<: *card-mod-css
   # UI Colors
   lcars-ui-primary: var(--lcars-alert-color)
   lcars-ui-primary-text: var(--lcars-text-light)
@@ -3779,10 +3861,9 @@ LCARS 25C (Blue Alert):
       lcars-card-bottom-text: var(--lcars-text-dark)
 
 LCARS 25C (Red Alert):
-  card-mod-theme: LCARS 25C (Red Alert)
+  card-mod-theme: LCARS Default
   <<: *lcars-variables
   <<: *base
-  <<: *card-mod-css
   # UI Colors
   lcars-ui-primary: var(--lcars-alert-color)
   lcars-ui-primary-text: var(--lcars-text-light)
@@ -3877,10 +3958,9 @@ LCARS 25C (Red Alert):
       lcars-card-bottom-text: var(--lcars-text-dark)
 
 LCARS 25C (Yellow Alert):
-  card-mod-theme: LCARS 25C (Yellow Alert)
+  card-mod-theme: LCARS Default
   <<: *lcars-variables
   <<: *base
-  <<: *card-mod-css
   # UI Colors
   lcars-ui-primary: var(--lcars-alert-color)
   lcars-ui-primary-text: var(--lcars-text-dark)
@@ -3969,10 +4049,9 @@ LCARS 25C (Yellow Alert):
       lcars-settings-card-text: var(--lcars-text-dark)
 
 LCARS Breen:
-  card-mod-theme: LCARS Breen
+  card-mod-theme: LCARS Default
   <<: *lcars-variables
   <<: *base
-  <<: *card-mod-css
   # UI Colors
   lcars-ui-primary: var(--lcars-green-primary)
   lcars-ui-primary-text: var(--lcars-text-dark)
@@ -4060,10 +4139,9 @@ LCARS Breen:
       lcars-settings-card-text: var(--lcars-text-dark)
 
 LCARS Cardassia:
-  card-mod-theme: LCARS Cardassia
+  card-mod-theme: LCARS Default
   <<: *lcars-variables
   <<: *base
-  <<: *card-mod-css
   # UI Colors
   lcars-ui-primary: var(--lcars-green-primary)
   lcars-ui-primary-text: var(--lcars-text-dark)
@@ -4154,10 +4232,9 @@ LCARS Cardassia:
       lcars-card-button-text: var(--lcars-text-gray)
 
 LCARS Classic:
-  card-mod-theme: LCARS Classic
+  card-mod-theme: LCARS Default
   <<: *lcars-variables
   <<: *base
-  <<: *card-mod-css
   # UI Colors
   lcars-ui-primary: var(--lcars-khaki)
   lcars-ui-primary-text: var(--lcars-text-dark)
@@ -4339,10 +4416,9 @@ LCARS Default:
       lcars-card-bottom-text: var(--lcars-text-dark)
 
 LCARS Kronos:
-  card-mod-theme: LCARS Kronos
+  card-mod-theme: LCARS Default
   <<: *lcars-variables
   <<: *base
-  <<: *card-mod-css
   # UI Colors
   lcars-ui-primary: var(--lcars-mars)
   lcars-ui-primary-text: var(--lcars-text-dark)
@@ -4430,10 +4506,9 @@ LCARS Kronos:
       lcars-settings-card-text: var(--lcars-text-dark)
 
 LCARS Picard [LCARdS Blue Accent]:
-  card-mod-theme: LCARS Picard [LCARdS Blue Accent]
+  card-mod-theme: LCARS Default
   <<: *lcars-variables
   <<: *base
-  <<: *card-mod-css
   # UI Colors
   lcars-ui-primary: var(--lcards-gray-medium-light)
   lcars-ui-primary-text: var(--lcars-text-dark)
@@ -4592,10 +4667,9 @@ LCARS Picard [LCARdS Blue Accent]:
       lcars-card-bottom-text: var(--lcars-text-gray)
 
 LCARS Picard [LCARdS Red Accent]:
-  card-mod-theme: LCARS Picard [LCARdS Red Accent]
+  card-mod-theme: LCARS Default
   <<: *lcars-variables
   <<: *base
-  <<: *card-mod-css
   # UI Colors
   lcars-ui-primary: var(--lcards-gray-medium-light)
   lcars-ui-primary-text: var(--lcars-text-dark)
@@ -4754,10 +4828,9 @@ LCARS Picard [LCARdS Red Accent]:
       lcars-card-bottom-text: var(--lcars-text-gray)
 
 LCARS Lower Decks I:
-  card-mod-theme: LCARS Lower Decks I
+  card-mod-theme: LCARS Default
   <<: *lcars-variables
   <<: *base
-  <<: *card-mod-css
   # UI Colors
   lcars-ui-primary: var(--lcars-gold)
   lcars-ui-primary-text: var(--lcars-text-dark)
@@ -4846,10 +4919,9 @@ LCARS Lower Decks I:
       lcars-ui-quaternary-text: var(--lcars-text-dark)
 
 LCARS Lower Decks II:
-  card-mod-theme: LCARS Lower Decks II
+  card-mod-theme: LCARS Default
   <<: *lcars-variables
   <<: *base
-  <<: *card-mod-css
   # UI Colors
   lcars-ui-primary: var(--lcars-gold)
   lcars-ui-primary-text: var(--lcars-text-dark)
@@ -4938,10 +5010,9 @@ LCARS Lower Decks II:
       lcars-ui-quaternary-text: var(--lcars-text-dark)
 
 LCARS Modern:
-  card-mod-theme: LCARS Modern
+  card-mod-theme: LCARS Default
   <<: *lcars-variables
   <<: *base
-  <<: *card-mod-css
   # UI Colors
   lcars-ui-primary: var(--lcars-violet-creme)
   lcars-ui-primary-text: var(--lcars-text-dark)
@@ -5031,10 +5102,9 @@ LCARS Modern:
       lcars-card-button-text: var(--lcars-text-dark)
 
 LCARS Navigation:
-  card-mod-theme: LCARS Navigation
+  card-mod-theme: LCARS Default
   <<: *lcars-variables
   <<: *base
-  <<: *card-mod-css
   # UI Colors
   lcars-ui-primary: var(--lcars-olive)
   lcars-ui-primary-text: var(--lcars-text-dark)
@@ -5122,10 +5192,9 @@ LCARS Navigation:
       lcars-settings-card-text: var(--lcars-text-dark)
 
 LCARS Nemesis Blue:
-  card-mod-theme: LCARS Nemesis Blue
+  card-mod-theme: LCARS Default
   <<: *lcars-variables
   <<: *base
-  <<: *card-mod-css
   # UI Colors
   lcars-ui-primary: var(--lcars-evening)
   lcars-ui-primary-text: var(--lcars-text-light)
@@ -5214,10 +5283,9 @@ LCARS Nemesis Blue:
       lcars-ui-primary-text: var(--lcars-text-dark)
 
 LCARS Picard I:
-  card-mod-theme: LCARS Picard I
+  card-mod-theme: LCARS Default
   <<: *lcars-variables
   <<: *base
-  <<: *card-mod-css
   # UI Colors
   lcars-ui-primary: var(--lcars-hellgrau)
   lcars-ui-primary-text: var(--lcars-text-dark)
@@ -5309,10 +5377,9 @@ LCARS Picard I:
       lcars-card-bottom-text: var(--lcars-text-gray)
 
 LCARS Picard II:
-  card-mod-theme: LCARS Picard II
+  card-mod-theme: LCARS Default
   <<: *lcars-variables
   <<: *base
-  <<: *card-mod-css
   # UI Colors
   lcars-ui-primary: var(--lcars-turquoise)
   lcars-ui-primary-text: var(--lcars-text-dark)
@@ -5402,10 +5469,9 @@ LCARS Picard II:
       lcars-card-bottom-text: var(--lcars-text-gray)
 
 LCARS Red Alert:
-  card-mod-theme: LCARS Red Alert
+  card-mod-theme: LCARS Default
   <<: *lcars-variables
   <<: *base
-  <<: *card-mod-css
   # UI Colors
   lcars-ui-primary: var(--lcars-cardinal)
   lcars-ui-primary-text: var(--lcars-text-light)
@@ -5496,10 +5562,9 @@ LCARS Red Alert:
       lcars-card-top-text: var(--lcars-text-dark)
 
 LCARS Romulus:
-  card-mod-theme: LCARS Romulus
+  card-mod-theme: LCARS Default
   <<: *lcars-variables
   <<: *base
-  <<: *card-mod-css
   # UI Colors
   lcars-ui-primary: var(--lcars-green)
   lcars-ui-primary-text: var(--lcars-text-dark)
@@ -5588,10 +5653,9 @@ LCARS Romulus:
       lcars-card-top-text: var(--lcars-text-dark)
 
 LCARS TNG:
-  card-mod-theme: LCARS TNG
+  card-mod-theme: LCARS Default
   <<: *lcars-variables
   <<: *base
-  <<: *card-mod-css
   # UI Colors
   lcars-ui-primary: var(--lcars-wheat-light)
   lcars-ui-primary-text: var(--lcars-text-dark)
@@ -5679,10 +5743,9 @@ LCARS TNG:
       lcars-settings-card-text: var(--lcars-text-dark)
 
 LCARS TNGbuttons:
-  card-mod-theme: LCARS TNGbuttons
+  card-mod-theme: LCARS Default
   <<: *lcars-variables
   <<: *base
-  <<: *card-mod-css
   # UI Colors
   lcars-ui-primary: var(--lcars-peach-cream)
   lcars-ui-primary-text: var(--lcars-text-dark)
@@ -5770,10 +5833,9 @@ LCARS TNGbuttons:
       lcars-settings-card-text: var(--lcars-text-dark)
 
 LCARS Transporter:
-  card-mod-theme: LCARS Transporter
+  card-mod-theme: LCARS Default
   <<: *lcars-variables
   <<: *base
-  <<: *card-mod-css
   # UI Colors
   lcars-ui-primary: var(--lcars-navy-gray)
   lcars-ui-primary-text: var(--lcars-text-light)
@@ -5865,10 +5927,9 @@ LCARS Transporter:
       lcars-card-bottom-text: var(--lcars-text-gray)
 
 LCARS Zeldaar:
-  card-mod-theme: LCARS Zeldaar
+  card-mod-theme: LCARS Default
   <<: *lcars-variables
   <<: *base
-  <<: *card-mod-css
   # UI Colors
   lcars-ui-primary: var(--lcars-violet-creme)
   lcars-ui-primary-text: var(--lcars-text-dark)
