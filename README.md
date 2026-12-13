@@ -185,7 +185,7 @@ sensor:
 > You may wish to remove the new Time & Date entities from Home Assistant's Recorder integration so they don't fill you database with updates every second. Examples on how to do that: https://www.home-assistant.io/integrations/recorder/#common-filtering-examples
 
 #### V. Create the helper entities
-This theme has toggle controls for sound and textures, number controls for border sizes and menu font size, and a template sensor for adding custom text to the header. **All six are optional** — the theme falls back to the defaults noted below for any helper you skip. Create the ones whose settings you want to be able to change from the UI.
+This theme has toggle controls for sound and textures, number controls for border sizes, menu font size and text size, and a template sensor for adding custom text to the header. **All seven are optional** — the theme falls back to the defaults noted below for any helper you skip. Create the ones whose settings you want to be able to change from the UI.
 
 Create them by going to ``Settings`` → ``Devices & Services`` → ``Helpers`` → ``+ Create helper``. The entity IDs must match exactly as shown below, or the theme will not find them. When creating a helper, the entity ID is created from the name. A toggle helper named `LCARS Sound` automatically becomes entity `input_boolean.lcars_sound`.
 
@@ -208,6 +208,12 @@ Create them by going to ``Settings`` → ``Devices & Services`` → ``Helpers`` 
   - The theme sets no limits here, but the helper form requires a range; min 10 and max 40 covers the useful sizes
   - Do not leave this at 0 or your menu font will be illegible. Start with 20-24.
   - If not created: 24px
+- **LCARS Font Scale** — helper type **Number** (entity id should be `input_number.lcars_font_scale`)
+  - Scales the text of cards, lists, entity rows, the dashboard tabs, settings pages and dialogs. `1` is the normal size, `1.3` is 30% larger
+  - Min value: 0.75, Max value: 1.5, Step size: 0.05 (the theme accepts 0.5 to 2; Home Assistant's own tiles start to clip their text above about 1.3)
+  - The sidebar keeps its own **LCARS Menu Font** size. If you did not create that helper, the sidebar follows this one
+  - Not scaled: the clock in the header, the `button-bar-*` text and the large value in `entity-*` rows, which are sized to their bars
+  - If not created: 1 (no change)
 - **LCARS Header** — helper type **Template**, then choose to template a **Sensor** (entity id should be `sensor.lcars_header`)
   - Adds text to the clock area of the header
   - Fill in the name and the template state; leave the remaining fields (unit of measurement, device class, state class) blank
@@ -780,6 +786,19 @@ cards:
 Custom themes can be created down at the bottom of `lcars.yaml`. Or, search for "===THEMES", which will take you right there. To create your own theme, copy the LCARS Default section to the bottom of the file and change the `lcars-ui-*` and `lcars-card-*` variables to your liking, using the color references at the top of the file, [The LCARS website](https://www.thelcars.com/colors.php), or define your own.
 
 ## Tips and tricks
+
+#### Text size of a single card
+The **LCARS Font Scale** helper sets the text size for everything. To give one card its own size, add the `text-scale` class and set the scale in the card's style. On a stack, every card inside follows.
+```yaml
+type: entities
+entities:
+  - sensor.living_room_temperature
+uix:
+  class: text-scale
+  style: |
+    :host { --ha-font-size-scale: 1.3; }
+```
+The class can be combined with the others: `class: header-left text-scale`.
 > [!NOTE]  
 > If you have anything to add here, create a PR with your tip and I will review it to add to this list.
 

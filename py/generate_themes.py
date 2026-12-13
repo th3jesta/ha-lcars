@@ -206,6 +206,9 @@ _FONT_SCALE_HELPER = "input_number.lcars_font_scale"
 _HA_FONT_SIZES: dict[str, int] = {
     "xs": 10, "s": 12, "m": 14, "l": 16, "xl": 20, "2xl": 24, "3xl": 28, "4xl": 32, "5xl": 40,
 }
+# The nine sizes alone, for a place that takes its scale from elsewhere (a card
+# with the text-scale class sets --ha-font-size-scale in its own style).
+_FONT_SIZES_MARKER = "/* LCARS_FONT_SIZES */"
 _FONT_SCALE_LINES: list[str] = [
     "--ha-font-size-scale: {{ [[states('%s') | float(1), 0.5] | max, 2] | min if has_value('%s') else 1 }};"
     % (_FONT_SCALE_HELPER, _FONT_SCALE_HELPER),
@@ -274,6 +277,9 @@ def expand_force_recompute_markers(text: str) -> str:
         elif line.strip() == _FONT_SCALE_MARKER:
             indent = line[: len(line) - len(line.lstrip())]
             out_lines.extend(indent + declaration for declaration in _FONT_SCALE_LINES)
+        elif line.strip() == _FONT_SIZES_MARKER:
+            indent = line[: len(line) - len(line.lstrip())]
+            out_lines.extend(indent + declaration for declaration in _FONT_SCALE_LINES[1:])
         else:
             out_lines.append(line)
     return "\n".join(out_lines)

@@ -503,6 +503,24 @@
         }
 
       }
+
+      /* ------------- Text size of one card ------------ */
+      /* A card (or a stack: its cards inherit) with the text-scale class and
+         its own scale, for example
+           uix:
+             class: text-scale
+             style: ":host { --ha-font-size-scale: 1.3; }"
+         The sizes Home Assistant derives from the scale are declared again here,
+         where the scale is set (see LCARS_FONT_SCALE in generate_themes.py).
+         Only cards with the class carry them: on every card they would cost
+         each card a set of variables it does not need. */
+      :host(.text-scale) {
+        /* LCARS_FONT_SIZES */
+        /* Most card text has no size of its own: it inherits the page's, which
+           Home Assistant sets once, higher up, from the medium size. Restate it
+           here so that text follows this card's scale too. */
+        font-size: var(--ha-font-size-m);
+      }
       
       /* =============================================== */
       /*        HEADER CLASSES AND CARD TYPE FIXES       */

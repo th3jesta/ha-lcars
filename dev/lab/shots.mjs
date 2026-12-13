@@ -66,6 +66,10 @@ for (const spec of variants) {
     await showTheme(page, variant, dark);
     for (const path of opt('chrome-only') ? [] : views) {
         await navigate(page, `/${REFERENCE_URL_PATH}/${path}`);
+        // Home Assistant loads a domain's state translations the first time a card needs
+        // them and does not redraw the card that asked: the glance card then shows "on"
+        // for "On". A second visit draws it with the translations there.
+        if (path === 'types') { await navigate(page, `/${REFERENCE_URL_PATH}/bars`, 1200); await navigate(page, `/${REFERENCE_URL_PATH}/${path}`); }
         // the view's own box (below the header), as tall as its content
         const box = await page.evaluate(() => {
             const find = (root, tag) => { for (const el of root.querySelectorAll('*')) { if (el.localName === tag) return el; if (el.shadowRoot) { const f = find(el.shadowRoot, tag); if (f) return f; } } return null; };

@@ -176,6 +176,20 @@ export function buildReference() {
                     wide({ type: 'calendar', entities: [] }),
                 ]),
             ]),
+            // 12 (ungated until it has a reference picture of its own): the text-scale class
+            view('text-scale', 'Text scale', [
+                section([frame('left')]),
+                section([wide(stack([md('# Stack at 1.3', 'header-left'), entities('middle-left'), md('# &nbsp;', 'footer-left')],
+                    uix('text-scale', { style: ':host { --ha-font-size-scale: 1.3; }\n' })))]),
+                section([
+                    wide(entities(undefined, NUMBERS.slice(0, 3), { title: 'Card at 0.8', ...uix('text-scale', { style: ':host { --ha-font-size-scale: 0.8; }\n' }) })),
+                    wide(entities(undefined, NUMBERS.slice(0, 3), { title: 'Card with no class' })),
+                ]),
+                section([wide(row([
+                    button('button-lozenge-left', TOGGLE_ON, uix('button-lozenge-left text-scale', { style: ':host { --ha-font-size-scale: 1.5; }\n' })),
+                    button('button-lozenge-left', TOGGLE_ON),
+                ]))]),
+            ]),
             // 11. uix.theme on a card: settles in different final states from one load to
             // the next with the theme as released (found 2026-12-12), so it cannot gate
             view('uix-theme', 'UIX theme', [
