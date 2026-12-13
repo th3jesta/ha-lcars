@@ -192,6 +192,26 @@ _FORCE_RECOMPUTE_TEXT_VARS: dict[str, str] = {
 
 _FORCE_RECOMPUTE_MARKER = "/* FORCE_RECOMPUTE_TEXT_VARS */"
 
+# The text size (issue #262). Home Assistant sizes nearly all its text with nine
+# variables derived from --ha-font-size-scale, and declares them on the page's root
+# with the scale at 1. A variable that uses var() is resolved where it is declared,
+# so setting only the scale lower in the page changes nothing: the nine sizes have
+# to be declared again at the same place. A `/* LCARS_FONT_SCALE */` marker in
+# preamble.yaml expands to the scale (read from the optional LCARS Font Scale
+# helper, 1 without it, kept between 0.5 and 2) and the nine sizes. The sizes are
+# Home Assistant's own (frontend src/resources/theme/typography.globals.ts), so at
+# a scale of 1 nothing changes.
+_FONT_SCALE_MARKER = "/* LCARS_FONT_SCALE */"
+_FONT_SCALE_HELPER = "input_number.lcars_font_scale"
+_HA_FONT_SIZES: dict[str, int] = {
+    "xs": 10, "s": 12, "m": 14, "l": 16, "xl": 20, "2xl": 24, "3xl": 28, "4xl": 32, "5xl": 40,
+}
+_FONT_SCALE_LINES: list[str] = [
+    "--ha-font-size-scale: {{ [[states('%s') | float(1), 0.5] | max, 2] | min if has_value('%s') else 1 }};"
+    % (_FONT_SCALE_HELPER, _FONT_SCALE_HELPER),
+    *[f"--ha-font-size-{name}: calc({px}px * var(--ha-font-size-scale));" for name, px in _HA_FONT_SIZES.items()],
+]
+
 # &base vars that legitimately depend on the primary/secondary text-color chain
 # but are deliberately NOT in _FORCE_RECOMPUTE_TEXT_VARS above, so the drift
 # guard doesn't flag them as false positives. Keep this in sync with reality,
@@ -251,6 +271,9 @@ def expand_force_recompute_markers(text: str) -> str:
             indent = line[: len(line) - len(line.lstrip())]
             for name, value in _FORCE_RECOMPUTE_TEXT_VARS.items():
                 out_lines.append(f"{indent}--{name}: {value};")
+        elif line.strip() == _FONT_SCALE_MARKER:
+            indent = line[: len(line) - len(line.lstrip())]
+            out_lines.extend(indent + declaration for declaration in _FONT_SCALE_LINES)
         else:
             out_lines.append(line)
     return "\n".join(out_lines)
