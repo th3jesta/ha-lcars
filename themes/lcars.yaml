@@ -1569,7 +1569,7 @@
       border-bottom-left-radius: 0px;
       padding: 0px 12px 6px 3px;
       white-space: unset;
-      font-size: calc(14px * var(--ha-font-size-scale, 1));
+      font-size: var(--ha-font-size-m);
       box-sizing: border-box;
       height: var(--lcars-height);
       display: flex;
@@ -1999,6 +1999,8 @@
       "ha-config-navigation-list $": |
         ha-list-nav {
         ha-list-item-button {
+        &::part(headline) { font-size: var(--ha-font-size-l); }
+        &::part(supporting-text) { font-size: var(--ha-font-size-m); }
         background-color: var(--lcars-card-mid-color);
         --primary-text-color: var(--lcars-card-mid-text);
         --secondary-text-color: color-mix(in oklch, var(--primary-text-color) 80%, transparent);
@@ -2042,6 +2044,8 @@
         "ha-config-navigation $ ha-config-navigation-list$": |
           ha-list-nav {
           ha-list-item-button {
+          &::part(headline) { font-size: var(--ha-font-size-l); }
+          &::part(supporting-text) { font-size: var(--ha-font-size-m); }
           background-color: var(--lcars-card-mid-color);
           --primary-text-color: var(--lcars-card-mid-text);
           --secondary-text-color: color-mix(in oklch, var(--primary-text-color) 80%, transparent);
@@ -2063,6 +2067,8 @@
           ha-list-base {
           padding-block: 5px;
           ha-list-item-button {
+          &::part(headline) { font-size: var(--ha-font-size-l); }
+          &::part(supporting-text) { font-size: var(--ha-font-size-m); }
           background-color: color-mix(in srgb, var(--lcars-alert-red), transparent 66%);
           margin: 5px 30px;
           }
@@ -2071,6 +2077,8 @@
           ha-list-base {
           padding-block: 5px;
           ha-list-item-button {
+          &::part(headline) { font-size: var(--ha-font-size-l); }
+          &::part(supporting-text) { font-size: var(--ha-font-size-m); }
           background-color: color-mix(in srgb, var(--lcars-alert-yellow), transparent 66%);
           margin: 5px 30px;
           }
@@ -2112,6 +2120,8 @@
           --md-sys-color-surface: transparent !important;
           padding-block: 5px;
           ha-list-item-button {
+          &::part(headline) { font-size: var(--ha-font-size-l); }
+          &::part(supporting-text) { font-size: var(--ha-font-size-m); }
           background-color: color-mix(in srgb, var(--lcars-alert-yellow), transparent 66%);
           margin: 5px 30px;
           }
@@ -2145,6 +2155,8 @@
           --md-sys-color-surface: transparent !important;
           padding-block: 5px;
           ha-list-item-button {
+          &::part(headline) { font-size: var(--ha-font-size-l); }
+          &::part(supporting-text) { font-size: var(--ha-font-size-m); }
           background-color: color-mix(in srgb, var(--lcars-alert-red), transparent 66%);
           margin: 5px 30px;
           }
