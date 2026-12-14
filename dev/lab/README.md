@@ -4,10 +4,25 @@ Tools for changing how the theme is built or delivered without changing how it
 looks. They drive a Home Assistant that has the theme installed and write
 pictures and numbers under `out/` (not committed).
 
-They reuse the test tooling of the LCARdS checkout (a Home Assistant websocket
-client and Playwright): set `LCARDS_DIR` (default: a sibling `../lcards`), with a
-long-lived access token in its `.ha-token`, or in `$HA_TOKEN`. `HA_URL` defaults
-to `http://localhost:8123`.
+## Setup
+
+What the machine needs (not in the repo): Node 22 or later, a test Home Assistant
+(not your house: the lab creates helpers, a dashboard and theme files in it) with
+UIX and lovelace-layout-card installed, the Shopping list and Met.no integrations
+(`todo.shopping_list`, `weather.forecast_home`), and a Chromium (Playwright's own
+or a system one).
+
+1. `cd dev/lab && npm install` (Playwright).
+2. A long-lived access token of that Home Assistant in `secrets/ha-token` at the
+   repo root ([secrets/README.md](../../secrets/README.md); gitignored), or in `$HA_TOKEN`.
+3. Copy `local.example.json` to `local.json` (gitignored) and set `haUrl`, the
+   Home Assistant config folder `haConfigDir` (where `install.mjs` writes the theme),
+   and `chromiumPath` for a system Chromium (leave it out for Playwright's own:
+   `npx playwright install chromium`). The environment variables `HA_URL`,
+   `HA_CONFIG_DIR` and `CHROMIUM_PATH` override it.
+
+`push.mjs` creates the entities the dashboard shows (`lcars_lab_*` helpers and two
+template lights, [fixtures.mjs](fixtures.mjs)) when they are missing.
 
 | Script | What it does |
 |---|---|
@@ -17,7 +32,7 @@ to `http://localhost:8123`.
 | `compare.mjs <a> <b>` | Pixel comparison of two picture sets; differences are drawn in `out/diff-<a>-<b>/` |
 | `metrics.mjs --tag=<name>` | Theme data size, websocket traffic, template subscriptions, style nodes, time until cards are styled, style and layout time per view; on this machine (CPU throttled) or on a tablet over adb |
 | `summary.mjs <a> <b>` | Two metrics runs side by side |
-| `install.mjs [--ref=master] [--file=<path>]` | Installs `themes/lcars.yaml` (or a git ref's, or any file) into the Home Assistant's themes folder and reloads themes |
+| `install.mjs [--ref=master] [--flat] [--file=<path>]` | Installs `themes/lcars.yaml` (`--flat`: the flattened theme; a git ref's, or any file) into the Home Assistant's themes folder and reloads themes |
 | `install-js.mjs [--remove]` | Registers `lcars.js` from this checkout as a dashboard resource, or removes it |
 | `font-scale.mjs <factor>` | Sets `input_number.lcars_font_scale` |
 | `uix-options.mjs [--icons=off] [--hash=off] [--throttle=<ms>] [--dialog=late] [--reset]` | Shows or sets UIX's performance settings |

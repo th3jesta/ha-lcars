@@ -280,7 +280,7 @@ Open questions for the maintainers:
 1. Carrier theme: LCARS Default, or a dedicated entry?
 2. The stack border override: keep the documented behaviour (as the branch does), or preserve today's?
 3. Names: the `text-scale` class, the `lcars_font_scale` helper, the `--lcars-live-*` variables.
-4. Is `dev/lab/` wanted in the repo? It needs Playwright and a Home Assistant with a long-lived token; today it borrows both from an LCARdS checkout.
+4. ~~Is `dev/lab/` wanted in the repo?~~ Yes (maintainer review): it now runs from this checkout alone, with Playwright from its own `package.json`, the token in the gitignored `secrets/` folder, and agent rules in `AGENTS.md`.
 5. `lcars.js` is served from the `js-main` branch: the `FontScale` class would need to land there.
 
 Not attempted, noted for later:

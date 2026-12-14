@@ -6,15 +6,15 @@
  *   node dev/lab/install-js.mjs            # copy and register (a new ?v= each time, so browsers reload it)
  *   node dev/lab/install-js.mjs --remove   # unregister and delete the copy
  *
- * HA_WWW_DIR names the Home Assistant www folder (default: the LCARdS lab's,
- * ~/code/homeassistant-core/config/www).
+ * The copy goes to www/ha-lcars-lab/ in the Home Assistant config folder
+ * (HA_CONFIG_DIR or haConfigDir in local.json).
  */
 import { copyFileSync, mkdirSync, rmSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { homedir } from 'node:os';
 import { HAClient, REPO_DIR, token, opt } from './lib.mjs';
+import { haConfigDir } from './ha.mjs';
 
-const www = process.env.HA_WWW_DIR ?? resolve(homedir(), 'code/homeassistant-core/config/www');
+const www = resolve(haConfigDir(), 'www');
 const dir = resolve(www, 'ha-lcars-lab');
 const URL_BASE = '/local/ha-lcars-lab/lcars.js';
 const client = await HAClient.connect(token());

@@ -20,9 +20,9 @@
  * Writes out/<tag>/metrics-<device>.json and prints the medians.
  */
 import { writeFileSync } from 'node:fs';
-import { HAClient, HA_URL, launchChromium, haContext, token, opt, outDir, sleep, LCARDS_DIR } from './lib.mjs';
+import { HAClient, HA_URL, launchChromium, haContext, token, opt, outDir, sleep, chromium } from './lib.mjs';
 import { REFERENCE_URL_PATH } from './reference.mjs';
-import { fixStates } from './push.mjs';
+import { fixStates } from './fixtures.mjs';
 
 const tag = opt('tag', 'baseline');
 const device = opt('device', 'laptop');
@@ -90,7 +90,6 @@ await fixStates(client);
 
 let browser, context;
 if (device === 'tablet') {
-    const { chromium } = await import(`${LCARDS_DIR}/node_modules/@playwright/test/index.mjs`);
     browser = await chromium.connectOverCDP(`http://localhost:${opt('cdp', 9222)}`);
     context = browser.contexts()[0];
 } else {

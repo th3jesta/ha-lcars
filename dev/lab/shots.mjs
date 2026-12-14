@@ -13,7 +13,7 @@
 import { writeFileSync } from 'node:fs';
 import { HAClient, HA_URL, launchChromium, haContext, openPath, showTheme, navigate, stableShot, token, opt, outDir, sleep } from './lib.mjs';
 import { buildReference, REFERENCE_URL_PATH } from './reference.mjs';
-import { fixStates } from './push.mjs';
+import { fixStates, LAB } from './fixtures.mjs';
 
 /** A spread of variants; `:light` shows a theme's light mode. */
 export const VARIANTS = ['LCARS Default', 'LCARS Classic', 'LCARS 25C', 'LCARS Modern', 'LCARS Modern:light', 'LCARS Picard I', 'LCARS Red Alert'];
@@ -100,7 +100,7 @@ for (const spec of variants) {
         if (await pinnedShot(cp, { path: `${dir}/chrome-header-sidebar.png`, animations: 'disabled' }) < 0) unsettled.push(`${dir}/chrome-header-sidebar.png`);
         await cp.evaluate(() => {
             const ha = document.querySelector('home-assistant');
-            ha.dispatchEvent(new CustomEvent('hass-more-info', { detail: { entityId: 'light.lcards_test_lamp' }, bubbles: true, composed: true }));
+            ha.dispatchEvent(new CustomEvent('hass-more-info', { detail: { entityId: LAB.lamp }, bubbles: true, composed: true }));
         });
         await sleep(2000);
         if (await pinnedShot(cp, { path: `${dir}/chrome-more-info.png`, animations: 'disabled' }) < 0) unsettled.push(`${dir}/chrome-more-info.png`);

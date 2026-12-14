@@ -1,0 +1,10 @@
+{
+  "name": "ha-lcars-lab",
+  "private": true,
+  "description": "Dev tools for HA-LCARS: pictures and metrics of the theme in a real Home Assistant (README.md)",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "dependencies": {
+    "playwright": "^1.65.0"
+  }
+}

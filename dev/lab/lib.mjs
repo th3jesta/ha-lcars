@@ -1,20 +1,23 @@
 /**
- * Shared pieces of the lab scripts. They drive a Home Assistant with the theme
- * installed through the LCARdS checkout's test tooling (a Home Assistant websocket
- * client and Playwright): set LCARDS_DIR, default the sibling ../lcards, with a
- * long-lived token in its .ha-token (or $HA_TOKEN).
+ * Shared pieces of the lab scripts. Connection, token and settings: ha.mjs.
+ * Playwright comes from this folder's package.json (`npm install` here once;
+ * a system Chromium is used when CHROMIUM_PATH or local.json names one).
  */
-import { resolve, dirname } from 'node:path';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { resolve } from 'node:path';
 import { mkdirSync } from 'node:fs';
+import { chromium } from 'playwright';
+import { LAB_DIR, REPO_DIR, HA_URL, CHROMIUM_PATH, HAClient, token, rest } from './ha.mjs';
 
-export const LAB_DIR = dirname(fileURLToPath(import.meta.url));
-export const REPO_DIR = resolve(LAB_DIR, '../..');
-export const LCARDS_DIR = resolve(process.env.LCARDS_DIR ?? resolve(REPO_DIR, '../lcards'));
-const lcards = (path) => import(pathToFileURL(resolve(LCARDS_DIR, path)).href);
+export { LAB_DIR, REPO_DIR, HA_URL, HAClient, token, rest, chromium };
 
-export const { HAClient, HA_URL, readToken } = await lcards('tests/ha/ha-client.mjs');
-export const { launchChromium } = await lcards('scripts/lib/ha-browser.mjs');
+/** Headless Chromium on the machine's GPU where it has one. */
+export function launchChromium({ headless = true } = {}) {
+    return chromium.launch({
+        headless,
+        args: ['--ignore-gpu-blocklist', '--enable-gpu'],
+        executablePath: CHROMIUM_PATH,
+    });
+}
 
 export const args = process.argv.slice(2);
 export const opt = (name, dflt = null) => {
@@ -24,11 +27,6 @@ export const opt = (name, dflt = null) => {
 export const outDir = (...parts) => { const d = resolve(LAB_DIR, 'out', ...parts); mkdirSync(d, { recursive: true }); return d; };
 export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-export function token() {
-    const t = readToken();
-    if (!t) throw new Error(`No Home Assistant token: set $HA_TOKEN or put one in ${LCARDS_DIR}/.ha-token`);
-    return t;
-}
 
 /**
  * A browser context logged in to Home Assistant.

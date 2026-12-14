@@ -1,2 +1,8 @@
 workdir
 dev/lab/out/
+# Tokens and keys (secrets/README.md)
+secrets/*
+!secrets/README.md
+# Lab: machine settings and installed packages
+dev/lab/local.json
+dev/lab/node_modules/

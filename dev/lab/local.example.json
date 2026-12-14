@@ -1,0 +1,5 @@
+{
+  "haUrl": "http://localhost:8123",
+  "haConfigDir": "/path/to/homeassistant/config",
+  "chromiumPath": "/usr/bin/chromium"
+}

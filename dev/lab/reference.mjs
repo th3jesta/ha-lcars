@@ -3,12 +3,13 @@
  * theme has fixes for, built from Home Assistant's own cards only. It is the
  * fixed picture the efficiency work is checked against (see README.md here).
  *
- * Entities: the LCARdS test helpers of the lab Home Assistant (static values, set
- * by shots.mjs), `todo.shopping_list` and `weather.forecast_home`.
+ * Entities: the lab's own (fixtures.mjs, fixed values), `todo.shopping_list` and
+ * `weather.forecast_home`.
  */
-const TOGGLE_ON = 'input_boolean.lcards_test_lights';
-const TOGGLE_OFF = 'input_boolean.lcards_test_toggle';
-const NUMBERS = ['input_number.lcards_test_value', 'input_number.lcards_test_power', 'input_number.lcards_test_shields', 'input_number.lcards_test_temperature'];
+import { LAB } from './fixtures.mjs';
+const TOGGLE_ON = LAB.on;
+const TOGGLE_OFF = LAB.off;
+const NUMBERS = LAB.numbers;
 const TODO = 'todo.shopping_list';
 
 const uix = (cls, extra = {}) => ({ uix: { class: cls, ...extra } });
@@ -57,8 +58,8 @@ export function buildReference() {
                 ]),
                 // the README's small button: a light card
                 section([wide(row([
-                    { type: 'light', entity: 'light.lcards_test_lamp', name: 'Desk Lamp', ...uix('button-small') },
-                    { type: 'light', entity: 'light.lcards_test_lamp_2', name: 'Lamp 2', ...uix('button-small') },
+                    { type: 'light', entity: LAB.lamp, name: 'Desk Lamp', ...uix('button-small') },
+                    { type: 'light', entity: LAB.lamp2, name: 'Lamp 2', ...uix('button-small') },
                 ]))]),
                 // small buttons inside a frame, as the README intends them
                 section([wide(stack([
@@ -134,10 +135,10 @@ export function buildReference() {
                 section([
                     wide({ type: 'glance', entities: [TOGGLE_ON, TOGGLE_OFF, NUMBERS[0]], title: 'Glance' }),
                     wide({ type: 'entity', entity: NUMBERS[1], name: 'Entity card' }, 6),
-                    wide({ type: 'tile', entity: 'light.lcards_test_lamp', features: [{ type: 'light-brightness' }] }, 6),
+                    wide({ type: 'tile', entity: LAB.lamp, features: [{ type: 'light-brightness' }] }, 6),
                 ]),
                 section([
-                    wide({ type: 'light', entity: 'light.lcards_test_lamp', name: 'Light card' }, 6),
+                    wide({ type: 'light', entity: LAB.lamp, name: 'Light card' }, 6),
                     wide({ type: 'sensor', entity: NUMBERS[3], name: 'Sensor card' }, 6),
                 ]),
             ]),
@@ -201,9 +202,3 @@ export function buildReference() {
 }
 
 export const REFERENCE_URL_PATH = 'ha-lcars-reference';
-/** Fixed helper values, so a screenshot is the same on every run. */
-export const FIXED_STATES = {
-    numbers: { 'input_number.lcards_test_value': 42, 'input_number.lcards_test_power': 65, 'input_number.lcards_test_shields': 80, 'input_number.lcards_test_temperature': 21.5 },
-    on: [TOGGLE_ON, 'input_boolean.lcards_test_lamp_power'],
-    off: [TOGGLE_OFF],
-};

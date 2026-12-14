@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./secrets/**)",
+      "Edit(./secrets/**)",
+      "Bash(cat secrets/*)",
+      "Bash(cat ./secrets/*)",
+      "Bash(head secrets/*)",
+      "Bash(tail secrets/*)",
+      "Bash(less secrets/*)",
+      "Bash(grep * secrets/*)",
+      "Bash(echo $HA_TOKEN)",
+      "Bash(printenv HA_TOKEN)"
+    ]
+  }
+}
