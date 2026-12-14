@@ -927,6 +927,37 @@ uix:
 </tr>
 </table>
 
+#### Border sizes in a stack
+The **LCARS Vertical** and **LCARS Horizontal** helpers size the borders of every card, including cards with their own theme. A stack (or a layout card) can set its own sizes for every card inside it, themed cards included:
+
+```yaml
+type: vertical-stack
+uix:
+  style: |
+    :host {
+      --lcars-vertical-border: 60px;
+      --lcars-horizontal-border: 25px;
+    }
+cards:
+  - type: markdown
+    content: "# Wide frame"
+    uix:
+      class: header-left
+  - type: entities
+    entities:
+      - input_number.lcars_vertical
+    theme: LCARS Lower Decks I
+    uix:
+      class: middle-left
+  - type: markdown
+    content: "# &nbsp;"
+    uix:
+      class: footer-left
+```
+
+On a stack that also has its own theme, add `!important` to both sizes: the theme's own values otherwise win on the stack.
+
+
 #### Button Cards in Section Layout
 When using Home Assistant's Sections layout (currently the default for new dashboards), button cards are forced to be two rows tall. While LCARS button themes will work, they will look bigger than in the examples. The size can be corrected by setting the ``grid_options: rows: auto`` as such:  
 
