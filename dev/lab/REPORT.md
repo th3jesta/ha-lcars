@@ -164,7 +164,7 @@ The card block is then plain CSS, so UIX writes it at once, with no subscription
 
 The subscriptions that remain on a view are Home Assistant's own markdown cards rendering their content, plus the theme's root, header clock and sidebar templates.
 
-**One deliberate change in behaviour.** The README documents setting `--lcars-vertical-border` in a stack's own style. In the released theme that override does nothing: every card's own `!important` copy of the variable wins. With the per-card copies gone, the override works as documented. In the pictures this shows as one card in the "overrides" view (a stack with 60 px and 20 px borders set in its own style) in each of the seven variants. Card `theme:`, view `theme:` and `uix: theme:` are unchanged. We kept it, since it is what the README says; anyone who had written such an override and seen no effect will now see it take effect.
+**One deliberate change in behaviour.** The README documents setting `--lcars-vertical-border` in a stack's own style. In the released theme that override does nothing: every card's own `!important` copy of the variable wins. With the per-card copies gone, the override works as documented. In the pictures this shows as one card in the "overrides" view (a stack with 60 px and 20 px borders set in its own style) in each of the seven variants. Card `theme:`, view `theme:` and `uix: theme:` are unchanged. We kept it, since it is what the README says; anyone who had written such an override and seen no effect will now see it take effect. Section 11.2 extends it to themed cards inside the stack.
 
 **One thing that did not improve.** Total main-thread work on a first visit is flat to 27% lower, but long tasks rose on some views (tablet, buttons: 274 to 384 ms). The same styling work now lands in one burst as the cards are created, instead of trickling in as template answers arrive. Cards are styled sooner; the browser is not doing less.
 
@@ -257,7 +257,7 @@ Built on the mechanism of 5.2, so it adds no template to the card or row blocks.
 - **View tab labels sat low in the top bar** (`178e7cd`). Home Assistant pads the tab's inner part by `(height - 20px) / 2` on top and adds its own bottom padding; in the theme's 40 px bar the part came to 46 px. Barely visible at normal size (the label is 1 px low), obvious with larger text (at 1.5 the label touched the bottom edge). The part is now the tab's own height and centres its label. Before and after at normal size, then at 1.5:
 
   ![Tab labels before and after](report/tab-centering.png)
-- **The documented border override on a stack** now works (section 5.2).
+- **The documented border override on a stack** now works, for themed cards inside the stack too (section 11.2).
 
 ## 9. If this goes upstream
 
@@ -267,7 +267,7 @@ The branch mixes everything. As separate, reviewable changes in the repo's conve
 |---|---|---|
 | The lab (`dev/lab/`) | new folder only | no |
 | Shared style blocks (5.1) | `py/generate_themes.py` | no |
-| No templates in card and row blocks (5.2) | `src/preamble.yaml` | the stack border override starts working |
+| No templates in card and row blocks (5.2), stack borders (11.2) | `src/preamble.yaml`, README | the stack border override works again |
 | Minified blocks (5.3) | `py/generate_themes.py` | no |
 | Text size (#262) | preamble, generator, `lcars.js`, README | no, unless the helper is set |
 | Settings row text 16 / 14 | preamble | yes, slightly |
@@ -278,7 +278,7 @@ The branch mixes everything. As separate, reviewable changes in the repo's conve
 Open questions for the maintainers:
 
 1. Carrier theme: LCARS Default, or a dedicated entry?
-2. The stack border override: keep the documented behaviour (as the branch does), or preserve today's?
+2. ~~The stack border override~~ Answered in the review: stacks override every nested card, themed cards follow the helpers (section 11.2).
 3. Names: the `text-scale` class, the `lcars_font_scale` helper, the `--lcars-live-*` variables.
 4. ~~Is `dev/lab/` wanted in the repo?~~ Yes (maintainer review): it now runs from this checkout alone, with Playwright from its own `package.json`, the token in the gitignored `secrets/` folder, and agent rules in `AGENTS.md`.
 5. `lcars.js` is served from the `js-main` branch: the `FontScale` class would need to land there.
@@ -305,3 +305,60 @@ node dev/lab/summary.mjs released branch      # numbers side by side
 ```
 
 Tablet numbers: `adb forward tcp:9222 localabstract:chrome_devtools_remote`, then `metrics.mjs --device=tablet --base=http://<this machine>:8123`.
+
+## 11. After the maintainer review (2026-12-14)
+
+### 11.1 Every tested card in every context
+
+UIX reaches a card differently by its container and by how it gets its theme, so the lab has a second dashboard, the context matrix ([matrix.mjs](matrix.mjs), `/ha-lcars-matrix`). One set of 14 tested cards (frame header, middle and footer, three button classes, a to-do list class, entity row classes, a bar, a gauge, tile, glance, heading and light cards) in each context:
+
+| View | Context |
+|---|---|
+| `masonry` | standalone in a masonry view |
+| `sections` | standalone in a Sections view |
+| `stack` | in vertical stacks |
+| `layout-card` | in a lovelace-layout-card `grid-layout` card |
+| `grid-view` | in a `custom:grid-layout` view |
+| `inherit-view` | inheriting the theme of their view |
+| `inherit-stack` | inheriting the theme of their stack (`uix: theme`) |
+| `override-view` | their own theme inside a themed view |
+| `override-stack` | their own theme inside a themed stack |
+| `borders` | border-size cases (11.2) |
+
+Result, released theme against the branch, LCARS Default and LCARS Picard I: **18 of 20 pictures the same**; the two that differ are the `borders` view, where the stack overrides now apply (intended). The reference dashboard, same two variants: 20 of 24 the same; the differences are the stack with wide borders in `overrides` (intended) and `text-scale` (a feature the released theme does not have).
+
+### 11.2 Stack border override
+
+History: in 4.0 a stack could set `--lcars-vertical-border` / `--lcars-horizontal-border` for every card in it. 4.1.2 (`7cebe41`, #236) copied the helper templates into every card with `!important`, so individually themed cards follow the helpers, and that silenced the stack override.
+
+The branch keeps both:
+- Section 5.2 removed the per-card copies: a themed card resolves to the helper through `--lcars-live-*`, and a plain card inherits a stack's value again.
+- New: every container (vertical and horizontal stack, grid, layout card) hands its widths to the cards inside it as `--lcars-stack-*`, set on the container's own children; the theme's base variables read `--lcars-stack-*` first, then `--lcars-live-*`, then the default. A themed card in an overriding stack follows the stack; anywhere else it follows the helper. Setting the hand-over on the children, not the container, keeps a themed container from referring to itself.
+
+Measured with [borders.mjs](borders.mjs), helpers at 40 / 20, stack override 60 / 25 (header top / middle left):
+
+| Case | Released | Branch |
+|---|---|---|
+| Stack override, plain cards | 20 / 40 | **25 / 60** |
+| Stack override, card with its own `uix: theme` | 20 / 40 | **25 / 60** |
+| Stack override, card with its own `theme:` | 20 / 40 | **25 / 60** |
+| Layout card override, plain cards | 20 / 40 | **25 / 60** |
+| Stack with its own theme and an override | 20 / 40 | 20 / 40 |
+| Same, override set `!important` | 25 / 60 | 25 / 60 |
+| Stack without override, themed card | 20 / 40 | 20 / 40 |
+| Standalone plain, `uix: theme` and `theme:` cards | 40 | 40 |
+
+With the vertical helper moved to 48, every themed card outside an overriding stack follows it live. A stack with its own theme needs `!important` on its override (the theme's inline values win on the stack itself); the README's new "Border sizes in a stack" section says so.
+
+### 11.3 Flattened theme
+
+`install.mjs --flat` installs `theme_flat/lcars_flat.yaml`. The matrix on the released flat file against the branch's: 18 of 20 the same, the two `borders` pictures differ as above; `borders.mjs` measures the same table on the flat file.
+
+Found on the way, also in the released flat file: in the flattened theme the `list-capped-left` to-do list loses its item styling (the items draw unstyled). Not caused by the branch; not fixed here.
+
+### 11.4 Dev files and secrets
+
+- The lab runs from this checkout alone: its own websocket client and settings ([ha.mjs](ha.mjs)), its own entities ([fixtures.mjs](fixtures.mjs), `lcars_lab_*`), Playwright from `dev/lab/package.json`.
+- Machine settings in the gitignored `dev/lab/local.json` (`local.example.json`).
+- Tokens in `secrets/` (gitignored except its README). `AGENTS.md` tells agents never to read or show them, `CLAUDE.md` points there, and `.claude/settings.json` denies reading the folder.
+- No token was ever committed: the earlier lab read it from outside the repo.

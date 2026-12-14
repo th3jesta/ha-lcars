@@ -3,7 +3,7 @@
  * Screenshot every reference view (and the chrome: header, sidebar, profile,
  * a more-info dialog) for a set of theme variants, into out/<tag>/<variant>/.
  *
- *   node dev/lab/shots.mjs --tag=baseline [--variants="LCARS Default,LCARS Classic"] [--views=frames,buttons] [--no-chrome] [--chrome-only]
+ *   node dev/lab/shots.mjs --tag=baseline [--dashboard=matrix] [--variants="LCARS Default,LCARS Classic"] [--views=frames,buttons] [--no-chrome] [--chrome-only]
  *
  * The variant is shown in the test page only (lib.mjs showTheme), so nobody's
  * saved theme changes. The
@@ -13,13 +13,16 @@
 import { writeFileSync } from 'node:fs';
 import { HAClient, HA_URL, launchChromium, haContext, openPath, showTheme, navigate, stableShot, token, opt, outDir, sleep } from './lib.mjs';
 import { buildReference, REFERENCE_URL_PATH } from './reference.mjs';
+import { buildMatrix, MATRIX_URL_PATH } from './matrix.mjs';
 import { fixStates, LAB } from './fixtures.mjs';
 
 /** A spread of variants; `:light` shows a theme's light mode. */
 export const VARIANTS = ['LCARS Default', 'LCARS Classic', 'LCARS 25C', 'LCARS Modern', 'LCARS Modern:light', 'LCARS Picard I', 'LCARS Red Alert'];
 const tag = opt('tag', 'baseline');
 const variants = opt('variants') ? String(opt('variants')).split(',').map((s) => s.trim()) : VARIANTS;
-const views = buildReference().views.map((v) => v.path).filter((p) => !opt('views') || String(opt('views')).split(',').includes(p));
+const matrix = opt('dashboard') === 'matrix';
+const DASHBOARD = matrix ? MATRIX_URL_PATH : REFERENCE_URL_PATH;
+const views = (matrix ? buildMatrix() : buildReference()).views.map((v) => v.path).filter((p) => !opt('views') || String(opt('views')).split(',').includes(p));
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 const PINNED = 'LCARS REFERENCE';
@@ -62,14 +65,23 @@ for (const spec of variants) {
     const dir = outDir(tag, slug(spec));
     const context = await haContext(browser, { width: 1600, height: 1400, dark });
     const page = await context.newPage();
-    await openPath(page, `/${REFERENCE_URL_PATH}/${views[0]}`);
+    await openPath(page, `/${DASHBOARD}/${views[0]}`);
     await showTheme(page, variant, dark);
+    // Home Assistant loads a domain's state translations the first time a card needs
+    // them and does not redraw that card: visit every matrix view once first.
+    if (matrix) {
+        for (const path of views) await navigate(page, `/${DASHBOARD}/${path}`, 800);
+        // a card drawn before the translations arrived redraws on a state change
+        await client.callService('input_boolean', 'toggle', { entity_id: [LAB.on, LAB.off] });
+        await client.callService('input_boolean', 'toggle', { entity_id: [LAB.on, LAB.off] });
+        await sleep(800);
+    }
     for (const path of opt('chrome-only') ? [] : views) {
-        await navigate(page, `/${REFERENCE_URL_PATH}/${path}`);
+        await navigate(page, `/${DASHBOARD}/${path}`);
         // Home Assistant loads a domain's state translations the first time a card needs
         // them and does not redraw the card that asked: the glance card then shows "on"
         // for "On". A second visit draws it with the translations there.
-        if (path === 'types') { await navigate(page, `/${REFERENCE_URL_PATH}/bars`, 1200); await navigate(page, `/${REFERENCE_URL_PATH}/${path}`); }
+        if (path === 'types') { await navigate(page, `/${REFERENCE_URL_PATH}/bars`, 1200); await navigate(page, `/${DASHBOARD}/${path}`); }
         // the view's own box (below the header), as tall as its content
         const box = await page.evaluate(() => {
             const find = (root, tag) => { for (const el of root.querySelectorAll('*')) { if (el.localName === tag) return el; if (el.shadowRoot) { const f = find(el.shadowRoot, tag); if (f) return f; } } return null; };
@@ -98,10 +110,10 @@ for (const spec of variants) {
         await openPath(cp, `/${REFERENCE_URL_PATH}/frames`);
         await showTheme(cp, variant, dark);
         if (await pinnedShot(cp, { path: `${dir}/chrome-header-sidebar.png`, animations: 'disabled' }) < 0) unsettled.push(`${dir}/chrome-header-sidebar.png`);
-        await cp.evaluate(() => {
+        await cp.evaluate((entityId) => {
             const ha = document.querySelector('home-assistant');
-            ha.dispatchEvent(new CustomEvent('hass-more-info', { detail: { entityId: LAB.lamp }, bubbles: true, composed: true }));
-        });
+            ha.dispatchEvent(new CustomEvent('hass-more-info', { detail: { entityId }, bubbles: true, composed: true }));
+        }, LAB.lamp);
         await sleep(2000);
         if (await pinnedShot(cp, { path: `${dir}/chrome-more-info.png`, animations: 'disabled' }) < 0) unsettled.push(`${dir}/chrome-more-info.png`);
         await cp.keyboard.press('Escape');
