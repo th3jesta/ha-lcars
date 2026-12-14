@@ -249,10 +249,13 @@
   # the root block (card-mod-root-yaml, #view) reads the helpers once and publishes
   # them as --lcars-live-*. Written this way, a card or view with its own theme
   # (Home Assistant writes these keys inline on it) resolves to the helper's value
-  # again by itself, so no card needs a template of its own. Elsewhere (settings,
-  # dialogs) there is no live value and the fixed width applies.
-  lcars-vertical-border: var(--lcars-live-vertical-border, 35px)
-  lcars-horizontal-border: var(--lcars-live-horizontal-border, 10px)
+  # again by itself, so no card needs a template of its own. Inside a stack or a
+  # layout card it takes the container's width first (--lcars-stack-*, set by the
+  # card block's STACK STYLES), so a stack that sets --lcars-vertical-border or
+  # --lcars-horizontal-border sizes every card in it, themed ones included.
+  # Elsewhere (settings, dialogs) there is no live value and the fixed width applies.
+  lcars-vertical-border: var(--lcars-stack-vertical-border, var(--lcars-live-vertical-border, 35px))
+  lcars-horizontal-border: var(--lcars-stack-horizontal-border, var(--lcars-live-horizontal-border, 10px))
   lcars-outer-radius: 34px
   lcars-inner-radius: 20px
   # Calculated
@@ -1864,6 +1867,14 @@
       :host > ha-card.bar-large-right {
         border-right: var(--lcars-vertical-border) solid var(--lcars-card-top-color);
         text-align: right;
+      }
+
+      :host(.type-vertical-stack) > *,
+      :host(.type-horizontal-stack) > *,
+      :host(.type-grid) > *,
+      :host(.type-custom-layout-card) > * {
+        --lcars-stack-vertical-border: var(--lcars-vertical-border);
+        --lcars-stack-horizontal-border: var(--lcars-horizontal-border);
       }
 
       :host(.type-vertical-stack),
