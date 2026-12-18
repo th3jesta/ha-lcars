@@ -2643,6 +2643,41 @@
       }
 
   # ===================================================== #
+  #                 TOAST MODIFICATIONS                   #
+  # ===================================================== #
+  # Home Assistant's toasts (ha-toast): "Saved", errors, "Connection lost",
+  # a refused action. A black LCARS bar with coloured end caps.
+  # `$` puts the style inside the toast's shadow root; `:host` outranks
+  # Home Assistant's own rules, which come later in the cascade.
+  card-mod-toast-yaml: |
+    $: |
+      :host .toast {
+        /* solid rounded end caps either side of a black bar */
+        background: linear-gradient(to right,
+            var(--lcars-ui-primary) 0 32px,
+            transparent 32px calc(100% - 32px),
+            var(--lcars-ui-secondary) calc(100% - 32px))
+          var(--lcars-background-color);
+        color: var(--lcars-background-text);
+        border-radius: var(--ha-border-radius-pill);
+        padding-block: var(--ha-space-2);
+        padding-inline: 48px;
+        font-family: var(--font-family);
+        /* Home Assistant sizes: they follow --ha-font-size-scale (the LCARS Font Scale helper) */
+        font-size: var(--ha-font-size-2xl);
+        line-height: 1.1;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+      :host .supporting-text {
+        color: var(--lcars-ui-primary);
+        font-size: var(--ha-font-size-l);
+      }
+      :host .actions {
+        color: var(--lcars-background-text);
+      }
+
+  # ===================================================== #
   #                 SIDEBAR MODIFICATIONS                 #
   # ===================================================== #
   card-mod-sidebar-yaml: &card-mod-sidebar |
