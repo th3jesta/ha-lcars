@@ -447,6 +447,20 @@
     .sidebar-shell {
       border-inline-end: 0 !important;
     }
+
+    @supports not (container-type: inline-size) {
+      .sidebar-shell + .app-content {
+        padding-left: var(--ha-sidebar-width, 0px);
+      }
+      :host([direction="rtl"]) .sidebar-shell + .app-content {
+        padding-left: 0;
+        padding-right: var(--ha-sidebar-width, 0px);
+      }
+      :host([type="dismissible"]:not([open])) .sidebar-shell + .app-content {
+        padding-left: 0;
+        padding-right: 0;
+      }
+    }
   card-mod-card-yaml: &card-mod-card |
     .: |
       :host {

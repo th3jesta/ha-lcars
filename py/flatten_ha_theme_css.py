@@ -797,6 +797,26 @@ def normalise_legacy_yaml_selector_line(line: str) -> str:
         return line
     return strip_has_pseudo_from_selector_text(line)
 
+
+# The fixed sidebar relies on app-content's logical padding to reserve its width.
+# Use physical padding for the older browser engines targeted by the flat theme.
+_LEGACY_DRAWER_PADDING = """\
+@supports not (container-type: inline-size) {
+  .sidebar-shell + .app-content {
+    padding-left: var(--ha-sidebar-width, 0px);
+  }
+  :host([direction="rtl"]) .sidebar-shell + .app-content {
+    padding-left: 0;
+    padding-right: var(--ha-sidebar-width, 0px);
+  }
+  :host([type="dismissible"]:not([open])) .sidebar-shell + .app-content {
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
+"""
+
+
 def process_text(text: str) -> str:
     lines = text.splitlines(keepends=True)
     out: List[str] = []
@@ -828,6 +848,11 @@ def process_text(text: str) -> str:
         if looks_like_css_block(recursively_processed):
             try:
                 flattened = flatten_css_block(recursively_processed)
+                if (
+                    (match.group("head") or "").strip() == "card-mod-drawer:"
+                    and ".sidebar-shell + .app-content {" not in flattened
+                ):
+                    flattened += "\n" + _LEGACY_DRAWER_PADDING
                 out.append(indent_text(flattened, min_indent))
             except Exception:
                 out.append(indent_text(recursively_processed, min_indent))
