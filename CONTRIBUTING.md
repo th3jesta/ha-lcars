@@ -48,7 +48,7 @@ Assembles the output file:
 2. For each theme file in `src/themes/`, merges defaults → theme-specific variables.
 3. Validates that all `REQUIRED_VARS` are present.
 4. Reads `preamble.yaml` verbatim as the top of the output file (YAML anchors are preserved).
-5. For each theme, emits a theme block that merges `*lcars-variables`, `*base`, and `*card-mod-css` via YAML anchors, then writes the per-theme variables in section order.
+5. For each theme, emits a theme block that merges `*card-mod-css`, `*base`, and `*lcars-variables` via one YAML merge list (`<<: [...]`; the first entry wins, and a mapping may hold only one `<<`), then writes the per-theme variables in section order.
 6. Auto-derives `rgb-*` counterparts for HA standard color vars (required because HA's frontend only derives these from hex literals, not `var()` references).
 
 Run it after any change to `src/`:

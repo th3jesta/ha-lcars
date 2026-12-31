@@ -313,9 +313,10 @@ def render_theme(name: str, variables: dict, modes: dict | None = None) -> str:
     lines: list[str] = [
         f"{name}:",
         f"  card-mod-theme: {name}",
-        "  <<: *lcars-variables",
-        "  <<: *base",
-        "  <<: *card-mod-css",
+        # One merge list, not one `<<:` line per anchor: a mapping may hold a key only
+        # once, and PyYAML 6.0.5 (Home Assistant 2027.1) keeps just the last of several.
+        # The first entry of a list wins.
+        "  <<: [*card-mod-css, *base, *lcars-variables]",
     ]
 
     for section_label, var_names in SECTIONS.items():
